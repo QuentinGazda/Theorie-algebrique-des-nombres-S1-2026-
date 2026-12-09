@@ -6,22 +6,9 @@
 
   <book xml:id="my-great-book" xml:lang="fr-FR">
     <title>Théorie algébrique des nombres</title>
-    <subtitle>UM4MA234 - Sorbonne Université</subtitle>
+    <subtitle>UM4MA234 — Sorbonne Université — 2026–2027</subtitle>
 
-    <custom>
-      <theorem-like
-        name="fact"
-        title="Fait"
-        counter="theorem"
-        numbering="shared"/>
-    </custom>
 
-    <custom>
-      <theorem-like
-        name="solution"
-        title="Solution"
-        numbering="shared"/>
-    </custom>
   
 
     <!-- Include frontmatter -->
@@ -38,8 +25,7 @@
 
     <xi:include href="./ch-regulator.ptx" />
 
-    <!-- Include Appendice -->
-    <xi:include href="./appendice.ptx" />
+
 
     <!-- Include backmatter -->
     <xi:include href="./backmatter.ptx" />
