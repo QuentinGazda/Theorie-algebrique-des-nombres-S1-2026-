@@ -18,27 +18,22 @@
 <meta name="robots" content="noindex, nofollow">
 </head>
 <body class="ignore-math">
-<article class="remark remark-like"><h3 class="heading">
-<span class="type">Remarque</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.3.1</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Convergence des séries de Dirichlet.</span>
-</h3>
-<div class="para">Soit <span class="process-math">\((a_n)_{n\geq 1}\)</span> une suite de nombres complexes. Si les sommes partielles <span class="process-math">\(\sum_{N &gt; n\geq 1}{a_n}\)</span> sont <span class="process-math">\(O(N^c)\)</span> pour un nombre réel <span class="process-math">\(c\text{,}\)</span> alors la série de Dirichlet correspondante<div class="autopermalink" data-description="Paragraphe"><a href="#rem-convergence-series-dirichlet-2" title="Permalien Paragraphe" aria-label="Permalien Paragraphe">🔗</a></div>
+<article class="remark remark-like"><h2 class="heading">
+<span class="type">Remarque</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">5.3.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Convergence des séries de Dirichlet.</span>
+</h2>
+<div class="para">Soit <span class="process-math">\((a_n)_{n\geq1}\)</span> une suite complexe et <span class="process-math">\(c\geq0\text{.}\)</span> Si <span class="process-math">\(A(x):=\sum_{1\leq n\leq x}a_n=O(x^c)\text{,}\)</span> la série <span class="process-math">\(L((a_n)_n,s)=\sum_{n\geq1}a_n n^{-s}\)</span> converge uniformément sur tout compact du demi-plan <span class="process-math">\(\operatorname{Re}(s)&gt;c\)</span> et y définit une fonction holomorphe.<div class="autopermalink" aria-hidden="true" data-description="Paragraphe"><a tabindex="-1" href="#rem-convergence-series-dirichlet-2" title="Permalien Paragraphe" aria-label="Permalien Paragraphe">🔗</a></div>
+</div>
+<div class="para">En effet, pour des entiers <span class="process-math">\(N&gt;M\geq1\text{,}\)</span> la sommation d’Abel donne<div class="autopermalink" aria-hidden="true" data-description="Paragraphe"><a tabindex="-1" href="#rem-convergence-series-dirichlet-3" title="Permalien Paragraphe" aria-label="Permalien Paragraphe">🔗</a></div>
 </div>
 <div class="displaymath process-math">
 \begin{equation*}
-L((a_n)_n,s)=\sum_{n=1}^{\infty}{\frac{a_n}{n^s}}
+\sum_{M&lt;n\leq N}\frac{a_n}{n^s}
+=A(N)N^{-s}-A(M)M^{-s}+s\int_M^N A(t)t^{-s-1}\,dt.
 \end{equation*}
 </div>
-<div class="para">converge vers une fonction holomorphe sur le demi-plan <span class="process-math">\(\mathrm{Re}(s) &gt; c\text{.}\)</span><div class="autopermalink" data-description="Paragraphe"><a href="#rem-convergence-series-dirichlet-4" title="Permalien Paragraphe" aria-label="Permalien Paragraphe">🔗</a></div>
+<div class="para">Sur un compact de ce demi-plan, choisissons <span class="process-math">\(\sigma&gt;c\)</span> tel que <span class="process-math">\(\operatorname{Re}(s)\geq\sigma\text{.}\)</span> Les termes de bord sont <span class="process-math">\(O(M^{c-\sigma})\text{,}\)</span> uniformément pour <span class="process-math">\(N&gt;M\text{,}\)</span> et l’intégrale est majorée en valeur absolue par <span class="process-math">\(C|s|\int_M^\infty t^{c-\sigma-1}\,dt=\frac{C|s|}{\sigma-c}M^{c-\sigma}\text{.}\)</span> Le critère de Cauchy uniforme donne la conclusion.<div class="autopermalink" aria-hidden="true" data-description="Paragraphe"><a tabindex="-1" href="#rem-convergence-series-dirichlet-5" title="Permalien Paragraphe" aria-label="Permalien Paragraphe">🔗</a></div>
 </div>
-<div class="para">Pour le voir, on peut utiliser le critère de Cauchy uniforme en montrant que les sommes partielles <span class="process-math">\(\sum_{N &gt; n\geq M}{a_n n^{-s}}\)</span> tendent vers zéro uniformément sur les compacts du domaine <span class="process-math">\(\mathrm{Re}(s)\geq \sigma\)</span> pour <span class="process-math">\(\sigma &gt; c\text{.}\)</span> En posant <span class="process-math">\(A_N:=\sum_{N &gt; n\geq 1}{a_n}\text{,}\)</span> la formule de sommation par parties (ou <em class="emphasis">transformation d’Abel</em>) donne<div class="autopermalink" data-description="Paragraphe"><a href="#rem-convergence-series-dirichlet-5" title="Permalien Paragraphe" aria-label="Permalien Paragraphe">🔗</a></div>
-</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\sum_{N &gt; n\geq M}{\frac{a_n}{n^s}}=\frac{A_N}{N^s}-\frac{A_M}{M^s}+\sum_{N &gt; n\geq M}{A_{n+1}\left(\frac{1}{n^s}-\frac{1}{(n+1)^s}\right)}.
-\end{equation*}
-</div>
-<div class="para">On majore ensuite <span class="process-math">\(n^{-s}-(n+1)^{-s}=s\int_{n}^{n+1}{t^{-s-1}dt}\)</span> par <span class="process-math">\(|s|n^{-\sigma-1}\text{,}\)</span> puis <span class="process-math">\(|s|\sum_{N &gt; n\geq M}{|A_n|n^{-\sigma-1}}\)</span> par <span class="process-math">\(\frac{C |s|}{\sigma-c}N^{c-\sigma}\)</span> pour une certaine constante <span class="process-math">\(C &gt; 0\text{,}\)</span> expression qui tend vers zéro uniformément sur les compacts du domaine <span class="process-math">\(\mathrm{Re}(s)\geq \sigma\)</span> lorsque <span class="process-math">\(N\)</span> tend vers l’infini.<div class="autopermalink" data-description="Paragraphe"><a href="#rem-convergence-series-dirichlet-7" title="Permalien Paragraphe" aria-label="Permalien Paragraphe">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Remarque 5.3.1: Convergence des séries de Dirichlet"><a href="#rem-convergence-series-dirichlet" title="Permalien Remarque 5.3.1: Convergence des séries de Dirichlet" aria-label="Permalien Remarque 5.3.1: Convergence des séries de Dirichlet">🔗</a></div></article><span class="incontext"><a class="internal" href="sec-zeta-dedekind.html#rem-convergence-series-dirichlet">Contexte</a></span>
+<div class="autopermalink" aria-hidden="true" data-description="Remarque 5.3.1: Convergence des séries de Dirichlet"><a tabindex="-1" href="#rem-convergence-series-dirichlet" title="Permalien Remarque 5.3.1: Convergence des séries de Dirichlet" aria-label="Permalien Remarque 5.3.1: Convergence des séries de Dirichlet">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec-zeta-dedekind.html#rem-convergence-series-dirichlet">Contexte</a></span>
 </body>
 </html>
