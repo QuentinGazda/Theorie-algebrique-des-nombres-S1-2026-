@@ -7,7 +7,7 @@
   <title><m>\mathcal{O}_K</m> est de Dedekind</title>
 
 <subsection xml:id="subsec-produits-dideaux-premiers">
-    <title>Produits d'idéaux premier</title>
+    <title>Produits d'idéaux premiers</title>
     
  <p>
     Soit <m>K</m> un corps de nombres. Très souvent, l'anneau <m>\mathcal{O}_K</m> n'est pas factoriel (typiquement, si <m>\mathrm{Cl}(\mathcal{O}_K)</m> n'est pas réduit à un élément). Il existe nénamoins une version faible de la factorisation en irréductible au niveau des idéaux de <m>\mathcal{O}_K</m>. Dans cette sections, nous allons montrer que les idéaux de <m>\mathcal{O}_K</m> se factorisent de manière unique en produits d'idéaux premiers. 
@@ -17,13 +17,13 @@
     <title>Dedekind</title>
     <statement>
         <p>
-            Soit <m>I</m> un idéal strict non nul de <m>\mathcal{O}_K</m>. Alors il existe des idéaux premiers<fn>On rappelle qu'un idéal <m>P</m> d'un anneau <m>A</m> est dit <em>premier</em> si, étant donné <m>a,b\in A</m> avec <m>b\notin P</m>, <m>ab\in P</m> implique <m>a\in P</m>. De manière équivalente, <m>P</m> est premier si, et seulement si le quotient <m>A/P</m> est intègre. Dans la situation où <m>A=\mathcal{O}_K</m> et si <m>P\subset \mathcal{O}_K</m> est un idéal non nul, alors <m>\mathcal{O}_K/P</m> est un anneau fini. Comme tout anneau fini intègre est un corps, les idéaux premiers non nuls de <m>\mathcal{O}_K</m> sont exactement ses idéaux maximaux.</fn> <m>P_1, \ldots, P_r</m> de <m>\mathcal{O}_K</m> tels que <m>I = P_1 \cdots P_r</m>. De plus, cette factorisation est unique à l'ordre près.
+            Soit <m>I</m> un idéal strict non nul de <m>\mathcal{O}_K</m>. Alors il existe des idéaux premiers<fn>On rappelle qu'un idéal <m>P</m> d'un anneau <m>A</m> est dit <em>premier</em> si <m>P\neq A</m> et si, étant donné <m>a,b\in A</m> avec <m>b\notin P</m>, <m>ab\in P</m> implique <m>a\in P</m>. De manière équivalente, <m>P</m> est premier si, et seulement si le quotient <m>A/P</m> est intègre. Dans la situation où <m>A=\mathcal{O}_K</m> et si <m>P\subset \mathcal{O}_K</m> est un idéal non nul, alors <m>\mathcal{O}_K/P</m> est un anneau fini. Comme tout anneau fini intègre est un corps, les idéaux premiers non nuls de <m>\mathcal{O}_K</m> sont exactement ses idéaux maximaux.</fn> <m>P_1, \ldots, P_r</m> de <m>\mathcal{O}_K</m> tels que <m>I = P_1 \cdots P_r</m>. De plus, cette factorisation est unique à l'ordre près.
         </p>
     </statement>
  </theorem>
  <proof>
     <p>
-        Démontrons l'existence de cette décomposition. Supposons par l'absurde qu'il existe <m>I</m> un idéal strict non nul qui n'admet pas une telle décomposition, et choisissons-le de norme minimale. En particulier, <m>I</m> n'est pas un idéal premier. Il est néanmoins inclus dans un idéal maximal <m>P</m>, qui est lui-même premier. On a donc <m>I\subset P</m> et, puisque contenir c'est diviser (<em>cf.</em> <xref ref="cor-contenir-cest-diviser"/>), il existe un idéal strict <m>L</m> tel que <m>I=PL</m>. Notons que <m>L</m> n'admet pas non plus une telle décomposition (car, sinon, <m>I</m> en posséderait une), et que la norme de <m>L</m> est strictement inférieure à celle de <m>I</m> (<em>cf.</em> <xref ref="lem-inclusion-ideaux-normes"/>). C'est une contradiction avec le choix de <m>I</m>.
+        Démontrons l'existence de cette décomposition. Supposons par l'absurde qu'il existe <m>I</m> un idéal strict non nul qui n'admet pas une telle décomposition, et choisissons-le de norme minimale. En particulier, <m>I</m> n'est pas un idéal premier. Il est néanmoins inclus dans un idéal maximal <m>P</m>, qui est lui-même premier. On a donc <m>I\subset P</m> et, puisque contenir c'est diviser (<em>cf.</em> <xref ref="cor-contenir-cest-diviser"/>), il existe un idéal strict <m>L</m> tel que <m>I=PL</m>. Notons que <m>L</m> n'admet pas non plus une telle décomposition (car, sinon, <m>I</m> en posséderait une), et que <m>I\subsetneq L</m> : l'égalité permettrait de simplifier <m>PL=L</m> et donnerait <m>P=\mathcal{O}_K</m>. La norme de <m>L</m> est donc strictement inférieure à celle de <m>I</m> (<em>cf.</em> <xref ref="lem-inclusion-ideaux-normes"/>). C'est une contradiction avec le choix de <m>I</m>.
     </p>
     <p>
         Montrons à présent l'unicité. Si deux telles décompositions sont égales, <m>P_1\cdots P_r=Q_1\cdots Q_s</m>, alors <m>Q_1\cdots Q_s</m> est en particulier inclus dans <m>P_1</m>. Puisque <m>P_1</m> est premier, il existe <m>i\in\{1,\ldots,s\}</m> tel que<fn>On utilise ici que si <m>I,J</m> sont deux idéaux tels que <m>IJ\subset P</m> avec <m>P</m> premier et <m>J\not\subset P</m>, alors <m>I\subset P</m>; en effet, si <m>i\in I</m> et <m>j\in J</m> mais <m>j\notin P</m>, alors <m>ij\in IJ\subset P</m> puis <m>i\in P</m> par primalité de <m>P</m>.</fn> <m>Q_i\subset P_1</m>. Par conséquent, <m>P_1=Q_i</m>. En simplifiant par <m>P_1</m>, on trouve <m>P_2\cdots P_r=Q_1\cdots Q_{i-1}Q_{i+1}\cdots Q_s</m>. En répétant ce raisonnement, on trouve que les deux décompositions sont égales à l'ordre près.
@@ -48,16 +48,16 @@
  </corollary>
  <proof>
     <p>
-        D'après le <xref ref="thm-factorisation"/>, il suffit de montrer que <m>N(IP)=N(I)N(P)</m> pour <m>I</m> un idéal strict et <m>P</m> un idéal premier. Comme <m>IP\subset P</m>, on a d'après le <xref ref="lem-inclusion-ideaux-normes"/> que <m>N(IP)=N(I)|I/IP|</m>. Il suffit donc de montrer que <m>|I/IP|=N(P)</m>.
+        D'après le <xref ref="thm-factorisation"/>, il suffit de montrer que <m>N(IP)=N(I)N(P)</m> pour <m>I</m> un idéal non nul et <m>P</m> un idéal premier non nul. Comme <m>IP\subset I</m>, on a d'après le <xref ref="lem-inclusion-ideaux-normes"/> que <m>N(IP)=N(I)|I/IP|</m>. Il suffit donc de montrer que <m>|I/IP|=N(P)</m>.
     </p>
     <p>
-        Notons que, par simplification et puisque <m>P</m> est maximal, les seuls idéaux qui contiennent <m>IP</m> et contenus dans <m>P</m> sont <m>IP</m> et <m>P</m>. En particulier, si <m>x\in I\setminus IP</m> est un élément de <m>I</m> qui n'est pas dans <m>IP</m>, alors <m>I=(x)+IP</m>. On dispose alors d'un morphisme de groupes abéliens surjectif :
+        Notons que, par simplification et puisque <m>P</m> est maximal, les seuls idéaux qui contiennent <m>IP</m> et sont contenus dans <m>I</m> sont <m>IP</m> et <m>I</m>. En particulier, si <m>x\in I\setminus IP</m> est un élément de <m>I</m> qui n'est pas dans <m>IP</m>, alors <m>I=(x)+IP</m>. On dispose alors d'un morphisme de groupes abéliens surjectif :
     </p>
     <md>
-        \mathcal{O}_K/P\longrightarrow I/IP, \quad a\longmapsto ax+IP.
+        \mathcal{O}_K\longrightarrow I/IP, \quad a\longmapsto ax+IP.
     </md>
     <p>
-        de noyau égal à <m>S:=\{a\in\mathcal{O}_K : ax\in IP\}</m>. Ce noyau est un idéal de <m>\mathcal{O}_K</m> qui contient <m>P</m>, et donc égal à l'un ou l'autre car <m>P</m> est maximal.  Or, <m>1\notin S</m> puisque <m>x\notin IP</m>, et donc <m>S=P</m>. L'application ci-dessus se factorise alors en un isomorphisme <m>\mathcal{O}_K/P\cong I/IP</m>. D'où <m>N(P)=|I/IP|</m>. 
+        de noyau égal à <m>S:=\{a\in\mathcal{O}_K : ax\in IP\}</m>. Ce noyau est un idéal de <m>\mathcal{O}_K</m> qui contient <m>P</m>, et est donc égal à <m>P</m> ou à <m>\mathcal{O}_K</m> car <m>P</m> est maximal.  Or, <m>1\notin S</m> puisque <m>x\notin IP</m>, et donc <m>S=P</m>. L'application ci-dessus se factorise alors en un isomorphisme <m>\mathcal{O}_K/P\cong I/IP</m>. D'où <m>N(P)=|I/IP|</m>. 
     </p>
  </proof>
 
@@ -65,8 +65,6 @@
 
  <subsection xml:id="subsec-factoriser-un-nombre-premier">
     <title>Factoriser un nombre premier</title>
-    
- </subsection>
 
     <p>
         Soit <m>p</m> un nombre premier. L'idéal <m>(p)=p\mathcal{O}_K</m> n'est en général pas premier. Nous présentons ici une méthode pour décomposer cet idéal en produit d'idéaux premiers dans le cas où <m>\mathcal{O}_K</m> est monogène. 
@@ -161,7 +159,7 @@
             (p)=I_p(Q_1)^{n_1}\cdots I_p(Q_r)^{n_r}.
         </md>
         <p>
-            Il reste à montrer que <m>n_i=e_i</m> pour tout <m>i\in\{1,\ldots,r\}</m>. Pour ce faire, on considère, pour <m>i\in \{1,\ldots,r\}</m>, le sous-ensemble <m>X_i</m> des ideaux de <m>\mathcal{O}_K</m> qui contiennent <m>p</m> mais qui ne sont pas contenu dans <m>I_p(Q_j)</m> si <m>j\neq i</m>.
+            Il reste à montrer que <m>n_i=e_i</m> pour tout <m>i\in\{1,\ldots,r\}</m>. Pour ce faire, on considère, pour <m>i\in \{1,\ldots,r\}</m>, le sous-ensemble <m>X_i</m> des idéaux stricts de <m>\mathcal{O}_K</m> qui contiennent <m>p</m> mais qui ne sont pas contenu dans <m>I_p(Q_j)</m> si <m>j\neq i</m>.
         </p>
         <p>
             D'une part, la propriété de Dedekind assure que <m>X_i</m> est formé des puissances de <m>I_p(Q_i)</m>: <m>X_i=\{I_p(Q_i)^{n_i},\ldots, I_p(Q_i)\}</m>. D'autre part, la <xref ref="prop-proprietes-I"/> assure que <m>X_i</m> égale l'image des puissances de <m>Q_i(X)</m> qui divisent <m>\bar{\Pi}_{\alpha}(X)</m>, à savoir <m>\{Q_i^{e_i},\ldots,Q_i\}</m>, par <m>I_p</m>. On en déduit
@@ -184,6 +182,7 @@
     </example>
     
 
+ </subsection>
 </section>
 
 <section xml:id="sec-application-a-la-determination-de-ClOK">
@@ -311,7 +310,7 @@
                     En particulier, <m>D'</m> est l'inverse de <m>D</m>, et de même <m>T'</m> est l'inverse de <m>T</m>. On a donc réduit l'ensemble de générateurs à <m>\{D,T\}</m>. 
                 </p>
                 <p>
-                    Pour déterminer les relations entre <m>D</m> et <m>T</m>, on constate par exemple que <m>N_K(\alpha)=12</m>. Comme <m>\alpha\in I_2(X)</m> et <m>\alpha \in I_3(X)</m> (mais <m>\alpha\notin I_2(X-1)</m>, car sinon on aurait <m>I_2(X-1)\subset I_2(X)</m> ce qui contredirait <xref ref="prop-proprietes-I"/>, et de même pour <m>3</m>), la factorisation de l'idéal <m>(\alpha)</m> en idéaux premiers est de la forme <m>I_2(X)^aI_3(X)^b</m>. En considérant les normes, on trouve <m>a=2</m> et <m>b=1</m>. D'où une nouvelle relation
+                    Pour déterminer les relations entre <m>D</m> et <m>T</m>, on constate par exemple que <m>N_K(\alpha)=12</m>. Comme <m>\alpha\in I_2(X)</m> et <m>\alpha \in I_3(X)</m> (mais <m>\alpha\notin I_2(X-1)</m>, car sinon <m>1=\alpha-(\alpha-1)</m> appartiendrait à cet idéal propre, et de même pour <m>3</m>), la factorisation de l'idéal <m>(\alpha)</m> en idéaux premiers est de la forme <m>I_2(X)^aI_3(X)^b</m>. En considérant les normes, on trouve <m>a=2</m> et <m>b=1</m>. D'où une nouvelle relation
                 </p>
                 <md>
                     D^2T=1.
@@ -326,13 +325,13 @@
                     N_K(x+\alpha y)=x^2+xy+12y^2.
                 </md>
                 <p>
-                    Comme <m>(4+\alpha)</m> est supporté en l'idéal premier <m>I_2(X)</m> (si <m>\alpha+4\in I_2(X-1)=(3,\alpha-1)</m>, alors <m>5=\alpha+4-(\alpha-1)\in I_2(X-1)</m> et donc <m>1=2\times 3-5\in I_2(X-1)</m> ce qui est une contradiction !), en comparant les normes on trouve <m>(4+\alpha)=I_2(X)^5</m>, soit
+                    Comme <m>(4+\alpha)</m> est supporté en l'idéal premier <m>I_2(X)</m> (si <m>\alpha+4\in I_2(X-1)=(2,\alpha-1)</m>, alors <m>5=\alpha+4-(\alpha-1)\in I_2(X-1)</m> et donc <m>1=2\times 3-5\in I_2(X-1)</m> ce qui est une contradiction !), en comparant les normes on trouve <m>(4+\alpha)=I_2(X)^5</m>, soit
                 </p>
                 <md>
                     D^5=1.
                 </md>
                 <p>
-                    Ainsi l'ordre de <m>D</m> vaut <m>1</m> ou <m>5</m> mais, comme <m>I_2(X)</m> n'est pas principal (sinon il y aurait un élément de norme <m>2</m>, ce que l'on exclut en montrant que l'équation <m>|N_K(z)|=2</m> n'a pas de solution), l'ordre de <m>D</m> est <m>5</m>. 
+                    Ainsi l'ordre de <m>D</m> vaut <m>1</m> ou <m>5</m> mais, comme <m>I_2(X)</m> n'est pas principal (sinon il y aurait un élément de norme <m>2</m>, ce qui est impossible : <m>x^2+xy+12y^2=(x+y/2)^2+47y^2/4</m> dépasse <m>2</m> si <m>y\neq 0</m>, tandis que <m>x^2=2</m> n'a pas de solution entière), l'ordre de <m>D</m> est <m>5</m>. 
                 </p>
             </li>
         </ol>
@@ -383,7 +382,7 @@
     Les quelques premières valeurs de <m>k</m> acceptables sont alors
 </p>
 <md>
-    k\in \{-1,-2,-5,-6,-10,-13,-14,-17,-21,-22,-30,-33,-34,-37,-41,-42,-45,-46,-49,\ldots\}.
+    k\in \{-1,-2,-5,-6,-10,-13,-14,-17,-21,-22,-30,-33,-34,-37,-41,-42,-46,\ldots\}.
 </md>
 
 <theorem xml:id="thm-mordell">
@@ -447,7 +446,7 @@
     Soient <m>I</m> et <m>I'</m> les idéaux engendrés par <m>y+\sqrt{k}</m> et <m>y-\sqrt{k}</m> respectivement. Comme <m>II'</m> est le cube d'un idéal et que <m>I</m> et <m>I'</m> sont premiers entre eux, <m>I</m> est lui-même le cube d'un idéal, mettons <m>J</m>. Mais comme <m>I</m> est principal et que <m>3</m> est premier à <m>|\mathrm{Cl}(\mathcal{O}_K)|</m>, la classe de <m>J</m> est triviale dans <m>\mathrm{Cl}(\mathcal{O}_K)</m> et donc <m>J</m> est aussi principal. 
 </p>
 <p>
-    On en déduit que <m>y+\sqrt{k}</m> est, à une unité de <m>\mathcal{O}_K</m> près, le cube d'un élément de <m>\mathcal{O}_K</m>. Mais comme tout unité de <m>\mathcal{O}_K</m> est un cube (ici <m>k\neq 3</m>), on peut retirer la mention <em>à une unité de <m>\mathcal{O}_K</m> près</em>. Cela nous permet de conclure :
+    On en déduit que <m>y+\sqrt{k}</m> est, à une unité de <m>\mathcal{O}_K</m> près, le cube d'un élément de <m>\mathcal{O}_K</m>. Mais comme toute unité de <m>\mathcal{O}_K</m> est un cube (ici <m>k\neq -3</m>; les unités sont <m>\{\pm1\}</m>, sauf pour <m>k=-1</m> où elles sont <m>\{\pm1,\pm i\}</m>, et l'élévation au cube est bijective sur ces groupes), on peut retirer la mention <em>à une unité de <m>\mathcal{O}_K</m> près</em>. Cela nous permet de conclure :
 </p>
 <fact xml:id="fact-resolution">
     <statement>
@@ -491,7 +490,7 @@
         Cette première étape est similaire à la factorisation <xref ref="eq-factorisee"/> de l'équation de Mordell que nous avons exploitée plus haut. Sous l'hypothèse que <m>p</m> ne divise pas <m>|\mathrm{Cl}(\mathbb{Z}[\zeta_p])|</m> - un tel <m>p</m> est appelé <em>nombre premier régulier</em> - on peut alors espérer pouvoir trouver une contradiction. C'est ce que démontrer Kummer en 1850 (mais la démonstration de Kummer ne rentre pas non plus dans la marge de ce cours...).
     </p>
     <p>
-        Les nombres premiers réguliers <m>&lt; 200</m> sont <m>37,59,67,101,103,131,149</m> et <m>157</m>. Si l'on sait qu'il en existe une infinité, on ignore toujours s'il existe une infinité de nombres premiers qui ne sont pas réguliers. 
+        Les nombres premiers irréguliers <m>&lt; 200</m> sont <m>37,59,67,101,103,131,149</m> et <m>157</m>. Si l'on sait qu'il en existe une infinité, on ignore toujours s'il existe une infinité de nombres premiers réguliers. 
     </p>
 </remark>
 

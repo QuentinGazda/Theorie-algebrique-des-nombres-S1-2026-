@@ -7,7 +7,7 @@
     <title>Démontrer l'irréductibilité d'un polynôme</title>
 
     <p>
-      Étant donné un polynôme unitaire <m>P(X)\in \mathbb{Z}[X]</m>, il n'y a pas une méthode générale pour déterminer son irréductibilité dans <m>\mathbb{Z}[X]</m>. Nous rassemblons ici quelques techniques pour montrer l'irréductibilité dans des cas favorables.
+      Étant donné un polynôme unitaire <m>P(X)\in \mathbb{Z}[X]</m>, il existe des algorithmes généraux pour déterminer son irréductibilité, mais les critères élémentaires ci-dessous sont souvent plus rapides à appliquer à la main. Nous étudions son irréductibilité dans <m>\mathbb{Z}[X]</m>. Nous rassemblons ici quelques techniques pour montrer l'irréductibilité dans des cas favorables.
     </p>
 
     <lemma xml:id="lem-">
@@ -21,12 +21,12 @@
         <p> La preuve est presque immédiate : si <m>P(X)</m> était réductible dans <m>\mathbb{Z}[X]</m>, alors il existerait une factorisation non triviale <m>P(X)=Q_1(X)Q_2(X)</m> avec <m>Q_1,Q_2\in \mathbb{Z}[X]</m> unitaires de degré strictement positif. En réduisant modulo <m>p</m>, on obtiendrait une factorisation non triviale de <m>\overline{P}(X)</m> dans <m>(\mathbb{Z}/p\mathbb{Z})[X]</m>, ce qui contredit l'irréductibilité de <m>\overline{P}(X)</m>. </p>
     </proof>
 
-    <p> On peut utiliser ce lemme pour prouver l'irréductibilité de certains polynômes en choisissant astucieusement le nombre premier <m>p</m>. Par exemple, le polynôme <m>X^3 - 2</m> est irréductible dans <m>\mathbb{Z}[X]</m> car sa réduction modulo <m>3</m> est <m>\overline{X}^3 - \overline{2}</m>, qui n'a pas de racine dans <m>\mathbb{Z}/3\mathbb{Z}</m> et est donc irréductible. </p>
+    <p> On peut utiliser ce lemme pour prouver l'irréductibilité de certains polynômes en choisissant astucieusement le nombre premier <m>p</m>. Par exemple, le polynôme <m>X^3 - 2</m> est irréductible dans <m>\mathbb{Z}[X]</m> car sa réduction modulo <m>7</m> est <m>\overline{X}^3 - \overline{2}</m>, qui n'a pas de racine dans <m>\mathbb{Z}/7\mathbb{Z}</m> (les cubes modulo <m>7</m> sont <m>0,1,-1</m>) et est donc irréductible. </p>
 
   <example>
     <title>Quelques polynômes unitaires irréductibles dans <m>(\mathbb{Z}/p\mathbb{Z})[X]</m></title>
   
-  <p>Dans les tables suivantes, on liste les polynômes unitaires irréductibles de degré <m>\leq 3</m> dans <m>(\mathbb{Z}/p\mathbb{Z})[X]</m>, pour <m>p\in\{2,3,5\}</m>.</p>
+  <p>Dans les tables suivantes, on liste tous les polynômes unitaires irréductibles de degrés <m>1,2,3</m> pour <m>p=2,3</m>, et de degrés <m>1,2</m> pour <m>p=5</m>.</p>
 
     <table xml:id="tab-irred-f2-deg1">
       <title>Polynômes irréductibles de degré <m>1</m> dans <m>(\mathbb{Z}/2\mathbb{Z})[X]</m></title>
@@ -137,7 +137,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
   <example>
     <title>Exemples de polynômes irréductibles par le critère d'Eisenstein</title>
   
-    <p> Le polynôme <m>X^4 + 6X^3 + 12X^2 + 18X + 9</m> est irréductible dans <m>\mathbb{Z}[X]</m> car il est <m>3</m>-Eisenstein. </p>
+    <p> Le polynôme <m>X^4 + 6X^3 + 12X^2 + 18X + 3</m> est irréductible dans <m>\mathbb{Z}[X]</m> car il est <m>3</m>-Eisenstein. </p>
 
     <p>
       Le <m>p</m>ème polynôme cyclotomique <me>\Phi_p(X)=\frac{X^p - 1}{X - 1} = X^{p-1} + X^{p-2} + \ldots + X + 1</me> est irréductible dans <m>\mathbb{Z}[X]</m> pour tout nombre premier <m>p</m>. Pour le vérifier, on montre que <m>\Phi_p(X+1)</m> est <m>p</m>-Eisenstein; En effet, étant donné un polynôme <m>P(X)</m>, l'irréductibilité de <m>P(X)</m> est équivalente à celle de ses translatées, par exemple <m>P(X+1)</m>. En effectuant le changement de variable <m>X \mapsto X + 1</m>, on obtient <md>\Phi_p(X + 1) = \frac{(X + 1)^p - 1}{X} = X^{p-1} + \binom{p}{1}X^{p-2} + \ldots + \binom{p}{p-1}.</md> Or, pour <m>1 \leq k \leq p - 1</m>, le coefficient binomial <m>\binom{p}{k}</m> est divisible par <m>p</m>, tandis que le terme constant <m>\binom{p}{p-1} = p</m> n'est pas divisible par <m>p^2</m>. Ainsi, <m>\Phi_p(X + 1)</m> est <m>p</m>-Eisenstein, et donc irréductible dans <m>\mathbb{Z}[X]</m>. Par conséquent, <m>\Phi_p(X)</m> est également irréductible dans <m>\mathbb{Z}[X]</m>.
@@ -158,20 +158,12 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
         <title>Nakayama</title>
         <statement>
           <p>
-            Soit <m>M</m> un <m>A</m>-module libre de rang fini non nul et <m>I</m> un idéal de <m>A</m> tel que <m>M=IM</m>. Alors <m>I=A</m>.
+            Soit <m>A</m> un anneau commutatif et <m>M</m> un <m>A</m>-module fidèle de type fini (c'est-à-dire <m>\operatorname{Ann}_A(M)=0</m>) et <m>I</m> un idéal de <m>A</m> tel que <m>M=IM</m>. Alors <m>I=A</m>.
           </p>
         </statement>
       </lemma>
       <proof>
-        <p>
-          Soit <m>(e_1,\ldots,e_n)</m> une base de <m>M</m>. Puisque <m>M=IM</m>, on peut écrire chaque <m>e_i</m> comme une combinaison linéaire à coefficients dans <m>I</m> des éléments de la base, c'est-à-dire :
-        </p>
-        <md>
-          e_i = \sum_{j=1}^n a_{ij} e_j \quad \text{avec } a_{ij} \in I.
-        </md>
-        <p>
-          En particulier, l'identité agit comme la matrice <m>A=(a_{ij})\in \mathrm{Mat}_n(I)</m> et donc <m>A=I_n</m>. Ainsi <m>1\in I</m>.
-        </p>
+        <p>Choisissons des générateurs <m>e_1,\ldots,e_n</m> de <m>M</m>. Comme <m>M=IM</m>, il existe une matrice <m>B=(b_{ij})\in\mathrm{Mat}_n(I)</m> telle que <m>e_i=\sum_j b_{ij}e_j</m>. En multipliant le système <m>(I_n-B)(e_1,\ldots,e_n)^{\mathsf t}=0</m> par la comatrice, on obtient <m>\det(I_n-B)M=0</m>. La fidélité de <m>M</m> implique <m>\det(I_n-B)=0</m>. Or ce déterminant est congru à <m>1</m> modulo <m>I</m>, donc <m>1\in I</m> et <m>I=A</m>.</p>
       </proof>
 
   </section>
@@ -233,7 +225,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
           C'est un réseau car il contient la base <m>(e_1,\ldots,e_n)</m> et est discret : si <m>\|\cdot\|=\|\cdot\|_{\infty}</m> désigne la norme sup dans cette base, alors
         </p>
         <md>
-          L\cap B(0,r)=\left\{ \sum_{i=1}^n a_i e_i ~|~ a_i \in \mathbb{Z}~\text{et}~|a_i|\leq r \right\}
+          L(e)\cap B(0,r)=\left\{ \sum_{i=1}^n a_i e_i ~|~ a_i \in \mathbb{Z}~\text{et}~|a_i|\leq r \right\}
         </md> 
         <p>
           qui est un ensemble fini. 
@@ -275,7 +267,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
             Cette application est surjective : si <m>\ell\in L</m>, on peut l'écrire comme <m>\ell=\ell_e+\pi_e</m> avec <m>\ell_e\in L(e)</m> et <m>\pi_e\in \Pi(e)</m>. En particulier <m>\pi_e=\ell-\ell_e</m> est un élément de <m>\Pi(e)\cap L</m> qui s'envoie sur <m>\ell + L(e)</m>. Comme <m>\Pi(e)\cap L</m> est un ensemble fini (car <m>\Pi(e)</m> est borné et que <m>L</m> est discret), on en déduit que <m>L/L(e)</m> est un ensemble fini. 
           </p>
           <p>
-            Enfin, par Lagrange, en posant <m>N=|L/L(e)|</m>, on a <m>N\cdot L(e)\subset L</m>, d'où <m>L\subset \frac{1}{N}L(e)</m>. 
+            Enfin, par Lagrange, en posant <m>N=|L/L(e)|</m>, on a <m>N\cdot L\subset L(e)</m>, d'où <m>L\subset \frac{1}{N}L(e)</m>. 
           </p>
         </proof>
 
@@ -310,7 +302,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
       </proof>
 
   <p>
-    On a donc montré que tout réseau <m>L</m> de <m>V</m> est libre de rang <m>n</m> en tant que groupe abélien, ç-à-d de la forme de la forme
+    On a donc montré que tout réseau <m>L</m> de <m>V</m> est libre de rang <m>n</m> en tant que groupe abélien, ç-à-d de la forme
   </p>  
      <md>L(e) = \left\{ \sum_{i=1}^n a_i e_i ~|~ a_i \in \mathbb{Z} \right\}</md>
   <p>  
@@ -327,7 +319,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
     <title>Covolume d'un réseau</title>
     <statement>
       <p>
-        Soient <m>L</m> et <m>L'</m> deux réseaux de <m>V</m>. On appelle <em>covolume de <m>L</m> relativement à <m>L'</m></em> le nombre <m>|\det(P)|\in \mathbb{R}_{&gt; 0}</m> où <m>P\in \mathrm{Mat}_n(\mathbb{R})</m> est la matrice d'une base de <m>L'</m> écrite dans une base de <m>L</m>.  On le note <m>\mathrm{covol}_{L'}(L)</m>, ou encore <m>[L:L']</m>.
+        Soient <m>L</m> et <m>L'</m> deux réseaux de <m>V</m>. On appelle <em>covolume de <m>L</m> relativement à <m>L'</m></em> le nombre <m>|\det(P)|\in \mathbb{R}_{&gt; 0}</m> où <m>P\in \mathrm{Mat}_n(\mathbb{R})</m> est la matrice d'une base de <m>L</m> écrite dans une base de <m>L'</m>.  On le note <m>\mathrm{covol}_{L'}(L)</m>. Pour conserver la convention usuelle des indices, on pose séparément <m>[L:L']:=\mathrm{covol}_{L}(L')</m>. Ainsi <m>\mathrm{covol}_{L'}(L)=\mathrm{covol}(L)/\mathrm{covol}(L')</m> et <m>[L:L']=\mathrm{covol}(L')/\mathrm{covol}(L)</m>.
       </p>
       <p>
         <em>On notera que <m>\mathrm{covol}_{L'}(L)</m> est bien indépendant du choix des bases de <m>L</m> et <m>L'</m>, car des choix différents donnerait une matrice de passage de la forme <m>UPV</m> où <m>U,V\in \mathrm{GL}_n(\mathbb{Z})</m>.</em>
@@ -364,7 +356,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
   </proposition>
   <proof>
   <p>
-    Soient <m>(e_1,\ldots,e_n)</m> une base de <m>L</m> et <m>(e_1',\ldots,e_n')</m> une base de <m>L'</m>. Comme <m>L'\subset L</m>, on peut écrire <m>e_i'=\sum_{j=1}^n a_{ij} e_j</m> pour des entiers <m>a_{ij}\in \mathbb{Z}</m>. Posons <md>A=(a_{ij})\in M_n(\mathbb{Z})</md>, de sorte que <m>(e_1',\ldots,e_n')=(e_1,\ldots,e_n)A</m>. Par le théorème des facteurs invariants dans l'anneau principal <m>\mathbb{Z}</m>, il existe des matrices inversibles <m>U,V\in \mathrm{GL}_n(\mathbb{Z})</m> telles que <m>UAV</m> soit une matrice diagonale, disons <m>\mathrm{diag}(d_1,\ldots,d_n)</m> où <m>d_1,\ldots,d_n\in \mathbb{Z}_{\geq 0}</m> sont les facteurs invariants de <m>A</m>. Quitte à changer les base <m>e</m> et <m>e'</m> en <m>(e_1,\ldots,e_n)U</m> et <m>(e'_1,\ldots,e'_n)V^{-1}</m>, on a
+    Soient <m>(e_1,\ldots,e_n)</m> une base de <m>L</m> et <m>(e_1',\ldots,e_n')</m> une base de <m>L'</m>. Comme <m>L'\subset L</m>, on peut écrire <m>e_i'=\sum_{j=1}^n a_{ji} e_j</m> pour des entiers <m>a_{ij}\in \mathbb{Z}</m>. Posons <md>A=(a_{ij})\in M_n(\mathbb{Z})</md>, de sorte que <m>(e_1',\ldots,e_n')=(e_1,\ldots,e_n)A</m>. Par le théorème des facteurs invariants dans l'anneau principal <m>\mathbb{Z}</m>, il existe des matrices inversibles <m>U,V\in \mathrm{GL}_n(\mathbb{Z})</m> telles que <m>UAV</m> soit une matrice diagonale, disons <m>\mathrm{diag}(d_1,\ldots,d_n)</m> où <m>d_1,\ldots,d_n\in \mathbb{Z}_{\geq 0}</m> sont les facteurs invariants de <m>A</m>. Quitte à changer les base <m>e</m> et <m>e'</m> en <m>(e_1,\ldots,e_n)U^{-1}</m> et <m>(e'_1,\ldots,e'_n)V</m>, on a
   </p>
   <men xml:id="eq-e-eprime-diag">
     (e_1',\ldots,e_n')=(e_1,\ldots,e_n)\mathrm{diag}(d_1,\ldots,d_n).
@@ -394,7 +386,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
         <mrow> \amp (a,b) \longmapsto a-2b \pmod{3}</mrow>
       </md>
     <p>
-      On a donc <m>|\mathbb{Z}^2/L|=3</m> et, par la <xref ref="prop-comparaison-covolumes"/>, on en déduit que <m>[L:\mathbb{Z}^2]=3</m>.
+      On a donc <m>|\mathbb{Z}^2/L|=3</m> et, par la <xref ref="prop-comparaison-covolumes"/>, on en déduit que <m>\mathrm{covol}(L)=[\mathbb{Z}^2:L]=3</m>.
     </p>
     <p>
       On peut maintenant en déduire une base : les vecteurs <m>f_1=(3,0)</m> et <m>f_2=(2,1)</m> sont dans <m>L</m> et
@@ -507,7 +499,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
   <subsection xml:id="subsec-applications">
     <title>Applications en théorie des nombres</title>
     <p>
-    On démontre deux résultats classiques de la théorie des nombres à partir du lemme du corps convexe de Minkowski. On l'appliquera à certaines boules de rayon <m>r>0</m> de <m>\mathbb{R}^n</m>, dont la mesure est <m>\frac{\pi^{\frac{n}{2}r^n}}{\Gamma(\frac{n}{2}+1)}</m>.
+    On démontre deux résultats classiques de la théorie des nombres à partir du lemme du corps convexe de Minkowski. On l'appliquera à certaines boules de rayon <m>r>0</m> de <m>\mathbb{R}^n</m>, dont la mesure est <m>\frac{\pi^{n/2}r^n}{\Gamma(n/2+1)}</m>.
     </p>
 
     <theorem xml:id="thm-euler-fermat">
@@ -531,7 +523,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
       </lemma>
       <proof>
         <p>
-        En particulier, <m>p</m> est impair. On considère le polynôme <m>P(X)=X^{\frac{p-1}{2}}-1</m> dans <m>\mathbb{F}_p</m> qui admet au plus <m>\frac{p-1}{2}</m> racines. Par Fermat, <m>P(X)</m> annule tous les carrés de <m>\mathbb{F}_p^{\times}</m>, et il y en a exactement <m>\frac{p-1}{2}</m> : pour le voir, on peut utiliser l'isomorphisme <m>(\mathbb{F}_p^{\times})^2\cong \mathbb{F}_p^{\times}/\{\pm 1\}</m> obtenu en considérant le morphisme surjectif <m>x\mapsto x^2</m> de <m>\mathbb{F}_p^{\times}</m> vers ses carrés <m>(\mathbb{F}_p^{\times})^{\times}</m> et de noyau <m>\{\pm 1\}</m>.
+        En particulier, <m>p</m> est impair. On considère le polynôme <m>P(X)=X^{\frac{p-1}{2}}-1</m> dans <m>\mathbb{F}_p</m> qui admet au plus <m>\frac{p-1}{2}</m> racines. Par Fermat, <m>P(X)</m> annule tous les carrés de <m>\mathbb{F}_p^{\times}</m>, et il y en a exactement <m>\frac{p-1}{2}</m> : pour le voir, on peut utiliser l'isomorphisme <m>(\mathbb{F}_p^{\times})^2\cong \mathbb{F}_p^{\times}/\{\pm 1\}</m> obtenu en considérant le morphisme surjectif <m>x\mapsto x^2</m> de <m>\mathbb{F}_p^{\times}</m> vers ses carrés <m>(\mathbb{F}_p^{\times})^2</m> et de noyau <m>\{\pm 1\}</m>.
         </p>
         <p>
         On en déduit que les racines de <m>P(X)</m> sont exactement les carrés de <m>\mathbb{F}_p^{\times}</m>. Comme <m>p\equiv 1 \pmod{4}</m>, on a que <m>-1</m> est racine de <m>P(X)</m>, donc est un carré dans <m>\mathbb{F}_p^{\times}</m>.  
@@ -557,7 +549,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
         De plus, pour tout <m>(a,b)\in L</m>, on a <m>a^2+b^2\equiv 0 \pmod{p}</m>. 
       </p>
       <p>
-        On considère la boule ouverte <m>C=\{(x,y)\in \mathbb{R}^2~|~x^2+y^2 &lt; 2p\}</m> de rayon <m>2p</m>; c'est un ouvert convexe et symétrique de mesure
+        On considère la boule ouverte <m>C=\{(x,y)\in \mathbb{R}^2~|~x^2+y^2 &lt; 2p\}</m> de rayon <m>\sqrt{2p}</m>; c'est un ouvert convexe et symétrique de mesure
       </p>
         <md>2\pi p > 4p = 4\cdot \mathrm{covol}(L)</md>.
       <p>
@@ -589,7 +581,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
         Le théorème des restes chinois nous permet de se ramener au cas où<fn>En effet, si <m>n</m> est sans facteur carré, alors le morphisme canonique <m>\mathbb{Z}/n\mathbb{Z}\to \prod_{p|n}\mathbb{Z}/p\mathbb{Z}</m> est surjectif (un isomorphisme, à vrai dire). Si <m>-1</m> est somme de deux carrés dans <m>\mathbb{Z}/p\mathbb{Z}</m>, disons <m>-1=a_p^2+b_p^2</m>, pour chaque premier <m>p|n</m>, et si <m>a,b</m> sont deux entiers tels que <m>a,b\equiv a_p,b_p \pmod{p}</m>, alors <m>-1=a^2+b^2</m> dans <m>\mathbb{Z}/n\mathbb{Z}</m>.</fn> <m>n</m> est un nombre premier.
         </p>
         <p>
-        Comme le cas <m>p=2</m> est évident, on suppose <m>p</m> impair. Comme l'ensemble <m>\mathbb{F}_p^2=(\mathbb{Z}/p\mathbb{Z})^2</m> et son "translaté opposé" <m>-1-\mathbb{F}_p^2</m> ont tous deux <m>\frac{p+1}{2}</m> éléments (voir la preuve du <xref ref="lem-moins-un"/>"), ils ne peuvent être disjoints et donc ils existe <m>x^2,y^2\in \mathbb{F}_p^2</m> tels que <m>-1-x^2=y^2</m>. 
+        Comme le cas <m>p=2</m> est évident, on suppose <m>p</m> impair. Comme l'ensemble des carrés <m>S:=\{x^2:x\in\mathbb{F}_p\}</m> et son "translaté opposé" <m>-1-S</m> ont tous deux <m>\frac{p+1}{2}</m> éléments (voir la preuve du <xref ref="lem-moins-un"/>"), ils ne peuvent être disjoints et donc ils existe <m>x^2,y^2\in S</m> tels que <m>-1-x^2=y^2</m>. 
         </p>
       </proof>
       <p>
@@ -603,7 +595,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
       </p>
       <md>
         <mrow> f:~\amp \mathbb{Z}^4 \longrightarrow (\mathbb{Z}/n\mathbb{Z})^2 </mrow>
-        <mrow> \amp (a,b,c,d) \longmapsto (au+bv,av-bu) </mrow>
+        <mrow> \amp (a,b,c,d) \longmapsto (c-au-bv,d-av+bu) </mrow>
       </md>
       <p>
       on a <m>\mathrm{covol}(L)=n^2</m>.
@@ -617,7 +609,7 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
         <mrow> \amp \equiv 0 \pmod{n} </mrow>
       </md>
       <p>
-        En considérant l'ensemble mesurable connexe symétrique qu'est la boule ouverte de centre zéro et de rayon <m>\sqrt{2n}</m>, à savoir
+        En considérant l'ensemble mesurable convexe symétrique qu'est la boule ouverte de centre zéro et de rayon <m>\sqrt{2n}</m>, à savoir
       </p>
       <md>
         C:=\{(w,x,y,z)\in \mathbb{R}^4~|~w^2+x^2+y^2+z^2 &lt; 2n\},
@@ -658,13 +650,13 @@ On dispose également du critère d'Eisenstein, qui permet de prouver l'irréduc
     </lemma>
     <proof>
       <p>
-        Soit <m>\Pi</m> un pavé fondamental de <m>L</m> et soit <m>\delta &gt; 0</m> tel que <m>\Pi\subsetneq B_{\delta}</m> (inclusion stricte). Soit <m>U_r\subset L</m> l'ensemble des <m>\ell \in L</m> tels que <m>\ell+\Pi\subsetneq B_r</m>; comme <m>B_r</m> est compacte et que <m>B_r=\sqcup_{\ell\in L}{B_r\cap (\ell+\Pi)}</m>, l'ensemble <m>U_r</m> est fini et on note <m>n(r)</m> son cardinal. On dispose des inclusions :  
+        Soit <m>\Pi</m> un pavé fondamental de <m>L</m> et soit <m>\delta &gt; 0</m> tel que <m>0\in\Pi</m> et <m>\Pi-\Pi\subset B_{\delta}</m>. Soit <m>U_r\subset L</m> l'ensemble des <m>\ell \in L</m> tels que <m>\ell+\Pi\subsetneq B_r</m>; comme <m>B_r</m> est compacte et que <m>B_r=\sqcup_{\ell\in L}{B_r\cap (\ell+\Pi)}</m>, l'ensemble <m>U_r</m> est fini et on note <m>n(r)</m> son cardinal. On dispose des inclusions :  
       </p>
       <md>
         U_r \subset L\cap B_r \subset U_{r+\delta}, \quad \text{et}\quad  \bigsqcup_{\ell\in U_r}{(\ell+\Pi)} \subset B_r \subset \bigsqcup_{\ell\in U_{r+\delta}}{(\ell+\Pi)};
       </md>
       <p>
-        la dernière se déduit ainsi : <m>b\in B_r</m> s'écrit de manière unique comme <m>b=\ell+\pi</m>, <m>\ell \in L</m> et <m>\pi\in \Pi</m>, puis, si <m>\pi'\in \Pi</m>, alors <m>\ell+\pi'=b+(\pi'-\pi)\subsetneq B_r+B_{\delta}\subset B_{r+\delta}</m>.
+        la dernière se déduit ainsi : <m>b\in B_r</m> s'écrit de manière unique comme <m>b=\ell+\pi</m>, <m>\ell \in L</m> et <m>\pi\in \Pi</m>, puis, si <m>\pi'\in \Pi</m>, alors <m>\ell+\pi'=b+(\pi'-\pi)\in B_r+B_{\delta}\subset B_{r+\delta}</m>.
       </p>
       <p>
         Ces inclusions donnent <m>n(r)\leq |L\cap B_r|\leq n(r+\delta)</m> ainsi que <m>n(r)\mathrm{covol}(L)\leq v(r) \leq n(r+\delta)\mathrm{covol}(L)</m>. Ces inégalités combinées impliquent
