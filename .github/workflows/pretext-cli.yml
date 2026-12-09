@@ -28,7 +28,7 @@ jobs:
               uses: actions/checkout@v4
 
             - name: install deps
-              run: pip install -r requirements.txt
+              run: pip install -r requirements.txt --break-system-packages
 
             - name: set up node
               uses: actions/setup-node@v4
@@ -38,18 +38,25 @@ jobs:
             - name: install local ptx files
               run: pretext --version
 
-            - name: build deploy targets
+            - name: check source and mathematical tables
+              run: python scripts/check_course.py
+
+            - name: build course
               run: |
-                version="$(pretext --version)"
-                major="$(echo $version | cut -d '.' -f 1)"
-                minor="$(echo $version | cut -d '.' -f 2)"
-                if [ "$major" -ge 2 -a "$minor" -ge 5 ]; then
-                    echo "PreTeXt version is 2.5 or greater; using new build command"
-                    pretext build --deploys
-                else
-                    echo "PreTeXt version is less than 2.5, using old build command"
-                    pretext build
-                fi
+                pretext build web
+                pretext build print
+                pretext build pdf
+                test -s output/web/my-great-book.html
+                test -s output/print/main.tex
+                test -s output/pdf/theorie-algebrique-des-nombres-2026-2027.pdf
+
+            - name: Bundle course PDF
+              uses: actions/upload-artifact@v4
+              with:
+                  name: cours-2026-2027-pdf
+                  path: output/pdf/theorie-algebrique-des-nombres-2026-2027.pdf
+                  if-no-files-found: error
+
             - name: stage deployment
               run: pretext deploy --stage-only
 
