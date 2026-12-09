@@ -26,7 +26,7 @@
         <title>des unités</title>
         <statement>
             <p>
-                L'image <m>\ell(\mathcal{O}_K^{\times})</m> est un réseau de l'hyperlan <m>H\subset \mathbb{R}^{r_1+r_2}</m> d'équation
+                L'image <m>\ell(\mathcal{O}_K^{\times})</m> est un réseau de l'hyperplan <m>H\subset \mathbb{R}^{r_1+r_2}</m> d'équation
             </p>
             <md>
                 x_1+\ldots+x_{r_1+r_2}=0.
@@ -40,13 +40,13 @@
     <proposition xml:id="prop-norme-unite">
         <statement>
             <md>
-                \mathcal{O}_K^{\times}=\{x\in K~|~|N_K(x)|=1\}. 
+                \mathcal{O}_K^{\times}=\{x\in \mathcal{O}_K~|~|N_K(x)|=1\}. 
             </md>
         </statement>
     </proposition>
     <proof>
         <p>
-            <m>x\in K</m> est une unité si, et seulement si l'idéal qu'il engendre <m>(x)</m> est égal à <m>\mathcal{O}_K</m> si, et seulement si <m>N((x))=1</m>. Or, d'après la <xref ref="prop-norme-ideal-element"/>, <m>N((x))=|N_K(x)|</m>.
+            <m>x\in \mathcal{O}_K\setminus\{0\}</m> est une unité si, et seulement si l'idéal qu'il engendre <m>(x)</m> est égal à <m>\mathcal{O}_K</m> si, et seulement si <m>N((x))=1</m>. Or, d'après la <xref ref="prop-norme-ideal-element"/>, <m>N((x))=|N_K(x)|</m>.
         </p>
     </proof>
     <p>
@@ -98,23 +98,23 @@
         <proposition xml:id="prop-construction-dunites">
             <statement>
                 <p>
-                    Soit <m>\tau\in \Sigma_1\sqcup \Sigma_2</m>. On peut trouver <m>u_{\tau}\in \mathcal{O}_K^{\times}</m> telle que <m>\log|\sigma(u_{\tau})|&lt; 0</m> pour tout plongement <m>\sigma\neq \tau</m>.
+                    Soit <m>\tau\in \Sigma_1\sqcup \Sigma_2</m>. On peut trouver <m>u_{\tau}\in \mathcal{O}_K^{\times}</m> telle que <m>\log|\sigma(u_{\tau})|&lt; 0</m> pour tout <m>\sigma\in\Sigma_1\sqcup\Sigma_2</m> distinct de <m>\tau</m>.
                 </p>
             </statement>
         </proposition>
         <proof>
             <p>
-                Soit <m>T:=2^{r_1+r_2}\sqrt{|\mathrm{disc}(\mathcal{O}_K)|}</m>. Dans un premier temps, nous allons montrer qu'il existe une suite <m>(a_n)_{n\geq 0}</m> d'éléments de <m>\mathcal{O}_K\setminus\{0\}</m> de norme <m>\leq T</m> et telle que <m>|\sigma(a_n)|\to 0</m> (quand <m>n\to \infty</m>) pour tout <m>\sigma\neq \tau</m>.
+                Soit <m>T:=2^{r_1+r_2}\sqrt{|\mathrm{disc}(\mathcal{O}_K)|}</m>. Dans un premier temps, nous allons montrer qu'il existe une suite <m>(a_n)_{n\geq 0}</m> d'éléments de <m>\mathcal{O}_K\setminus\{0\}</m> de norme en valeur absolue <m>\leq T</m> et telle que <m>|\sigma(a_n)|\to 0</m> (quand <m>n\to \infty</m>) pour tout <m>\sigma\in\Sigma_1\sqcup\Sigma_2</m> distinct de <m>\tau</m>.
             </p>
             <p>    
-                Pour ce faire, soit <m>t>0</m> un nombre réel positif et soit <m>C_t\subset \mathbb{R}^{r_1}\times \mathbb{C}^{r_2}</m> le corps convexe symétrique et compact formé des <m>(x_{\sigma})_{\sigma \in \Sigma_1\sqcup \Sigma_2}\in \mathbb{R}^{r_1}\times \mathbb{C}^{r_2}</m>, avec <m>x_\sigma\in \mathbb{R}</m>, respectivement <m>x_{\sigma}\in \mathbb{C}</m>, en fonction de si <m>\sigma</m> est réel ou complexe, tels que <m>|x_\sigma|\leq t/2</m>, respectivement <m>|x_{\sigma}|\leq \sqrt{t/\pi}</m> pour <m>\sigma\neq \tau</m> réel ou complexe, et <m>|x_{\tau}|\leq T/2t^{r_1+r_2-1}</m>, respectivement <m>|x_{\tau}|\leq \sqrt{T/\pi t^{r_1+r_2-1}}</m> en fonction de si <m>\tau</m> est réel ou complexe. 
+                Pour ce faire, soit <m>t>0</m> un nombre réel positif et soit <m>C_t\subset \mathbb{R}^{r_1}\times \mathbb{C}^{r_2}</m> le corps convexe symétrique et compact formé des <m>(x_{\sigma})_{\sigma \in \Sigma_1\sqcup \Sigma_2}\in \mathbb{R}^{r_1}\times \mathbb{C}^{r_2}</m>, avec <m>x_\sigma\in \mathbb{R}</m>, respectivement <m>x_{\sigma}\in \mathbb{C}</m>, en fonction de si <m>\sigma</m> est réel ou complexe, tels que <m>|x_\sigma|\leq t/2</m>, respectivement <m>|x_{\sigma}|\leq \sqrt{t/\pi}</m> pour <m>\sigma\neq \tau</m> réel ou complexe, et <m>|x_{\tau}|\leq \frac{T}{2t^{r_1+r_2-1}}</m>, respectivement <m>|x_{\tau}|\leq \sqrt{\frac{T}{\pi t^{r_1+r_2-1}}}</m> en fonction de si <m>\tau</m> est réel ou complexe. 
             </p>
             <p>
                 <em>En image, supposant <m>t</m> petit, <m>C_t</m> est très resséré le long de l'axe <m>x_\sigma=0</m> pour <m>\sigma\neq \tau</m> et plutôt élargi le long de <m>x_\tau=0</m>. Il a néanmoins un volume indépendant du choix de <m>t</m>.</em>
             </p>
 
             <p>
-                Le nombre réel <m>T</m> fut choisi de sorte que le volume<fn>Dans le calcul du volume de <m>C_t</m>, les places réels <m>\neq \tau</m> contribuent à un facteur <m>2(t/2)=t</m> et celles complexes <m>\neq \tau</m> à un facteur <m>\pi \sqrt{t/\pi}^2=t</m>. On trouve alors <m>\lambda(C_t)=t^{r_1+r_2-1}\cdot T/t^{r_1+r_2-1}=T</m>. </fn> de <m>C_t</m> soit exactement <m>T=2^n\mathrm{covol}(\sigma(\mathcal{O}_K))</m>. Par Minkowski (<em>cf.</em> <xref ref="lem-corps-convexe"/>) il existe un élément non nul de <m>C_t\cap \sigma(\mathcal{O}_K)</m>. On trouve donc <m>a\in \mathcal{O}_K\setminus \{0\}</m> tel que <m>|\sigma(a)| &lt; t</m> pour tout <m>\sigma\neq \tau</m> et tel que <m>|N_K(a)|\leq T</m>. En faisant tendre <m>t\to 0</m>, on construit une suite d'éléments <m>(a_n)_{n\geq 0}</m> ayant la propriété recherchée.
+                Le nombre réel <m>T</m> fut choisi de sorte que le volume<fn>Dans le calcul du volume de <m>C_t</m>, les places réels <m>\neq \tau</m> contribuent à un facteur <m>2(t/2)=t</m> et celles complexes <m>\neq \tau</m> à un facteur <m>\pi \sqrt{t/\pi}^2=t</m>. On trouve alors <m>\lambda(C_t)=t^{r_1+r_2-1}\cdot T/t^{r_1+r_2-1}=T</m>. </fn> de <m>C_t</m> soit exactement <m>T=2^n\mathrm{covol}(\sigma(\mathcal{O}_K))</m>. Par Minkowski (<em>cf.</em> <xref ref="lem-corps-convexe"/>) il existe un élément non nul de <m>C_t\cap \sigma(\mathcal{O}_K)</m>. On trouve donc <m>a\in \mathcal{O}_K\setminus \{0\}</m> tel que <m>|\sigma(a)|\leq \max(t/2,\sqrt{t/\pi})</m> pour tout <m>\sigma\in\Sigma_1\sqcup\Sigma_2</m> distinct de <m>\tau</m> et tel que <m>|N_K(a)|\leq T</m>. En faisant tendre <m>t\to 0</m>, on construit une suite d'éléments <m>(a_n)_{n\geq 0}</m> ayant la propriété recherchée.
             </p>
             <p>
                 On peut ensuite extraire une sous-suite de <m>(a_n)_{n\geq 0}</m> d'éléments de même norme <m>N</m>. Comme <m>\mathcal{O}_K/N\mathcal{O}_K</m> est fini, on peut extraire à nouveau une sous-suite de d'éléments de même norme <m>N</m> et deux-à-deux congrus modulo <m>N</m>; on la note <m>(a_{n_m})_{m\geq 0}</m>. On invoque ensuite un lemme qui permet de construire des unités à partir de telles sous-suites :
@@ -122,7 +122,7 @@
             <lemma xml:id="lem-construction-unite">
                 <statement>
                     <p>
-                        Soient <m>a,b\in \mathcal{O}_K</m> tels que <m>N_K(a)=N_K(b)=N</m> et <m>a-b\in N\mathcal{O}_K</m>. Alors <m>a/b\in \mathcal{O}_K^{\times}</m>.
+                        Soient <m>a,b\in \mathcal{O}_K\setminus\{0\}</m> tels que <m>N_K(a)=N_K(b)=N</m> et <m>a-b\in N\mathcal{O}_K</m>. Alors <m>a/b\in \mathcal{O}_K^{\times}</m>.
                     </p>
                 </statement>
             </lemma>
@@ -132,18 +132,18 @@
                 </p>
             </proof>
             <p>
-                Pour <m>m\geq 0</m>, on pose alors <m>u_m:=a_{n_m}/a_{n_0}</m> qui est une unité de <m>\mathcal{O}_K</m> d'après le lemme précédent. On a de plus <m>|\sigma(u_m)|\to 0</m> pour tout plongement <m>\sigma\neq \tau</m>, lorsque <m>m\to \infty</m>. En particulier, on peut trouver une unité <m>u_{\tau}</m> telle que <m>|\sigma(u_{\tau})| &lt; 1</m> pour tout <m>\sigma\neq \tau</m>, comme annoncé (prendre pour <m>u_{\tau}</m> un élément <m>u_m</m> de la suite pour <m>m</m> assez grand).
+                Pour <m>m\geq 0</m>, on pose alors <m>u_m:=a_{n_m}/a_{n_0}</m> qui est une unité de <m>\mathcal{O}_K</m> d'après le lemme précédent. On a de plus <m>|\sigma(u_m)|\to 0</m> pour tout <m>\sigma\in\Sigma_1\sqcup\Sigma_2</m> distinct de <m>\tau</m>, lorsque <m>m\to \infty</m>. En particulier, on peut trouver une unité <m>u_{\tau}</m> telle que <m>|\sigma(u_{\tau})| &lt; 1</m> pour tout <m>\sigma\in\Sigma_1\sqcup\Sigma_2</m> distinct de <m>\tau</m>, comme annoncé (prendre pour <m>u_{\tau}</m> un élément <m>u_m</m> de la suite pour <m>m</m> assez grand).
             </p>     
         </proof>
         <p>
-            Notons que nous avons nécessairement <m>\log |\tau(u_{\tau})| &gt; 0</m> car <m>|N_K(u_{\tau})|=1</m>.
+            Si <m>r_1+r_2=1</m>, l'hyperplan <m>H</m> est nul et le théorème est déjà démontré. Supposons donc <m>r_1+r_2\geq 2</m>. Notons que nous avons nécessairement <m>\log |\tau(u_{\tau})| &gt; 0</m> car <m>|N_K(u_{\tau})|=1</m>.
         </p>
         <p>
             Pour conclure la démonstration du théorème des unités, il suffit de montrer que l'image par <m>\ell</m> de <m>r_1+r_2-1</m> unités choisies parmi les <m>r_1+r_2</m> construites dans la <xref ref="prop-construction-dunites"/> (donc toutes, sauf une) sont linéairement indépendantes dans <m>H</m>. Pour ce faire, on considère la base <m>(b_1,\ldots,b_{r_1+r_2-1})</m> de <m>H\subset \mathbb{R}^{r_1+r_2}</m> avec <m>b_i:=e_i-e_{r_1+r_2}</m> (où la famille <m>(e_1,\ldots,e_{r_1+r_2})</m> désigne la base canonique de <m>\mathbb{R}^{r_1+r_2}</m>). Dans cette base, un élément <m>h\in H</m> qui s'écrit <m>\sum_{i=1}^{r_1+r_2}{h_i e_i}</m> dans la base canonique de <m>\mathbb{R}^{r_1+r_2}</m> s'écrit<fn>En effet, <md> <mrow> h \amp = \sum_{i=1}^{r_1+r_2}{h_i e_i} </mrow> <mrow> \amp = \sum_{i=1}^{r_1+r_2-1}{h_i e_i}+h_{r_1+r_2}e_{r_1+r_2} </mrow> <mrow> \amp = \sum_{i=1}^{r_1+r_2-1}{h_i e_i}-(h_1+\cdots h_{r_1+r_2-1})e_{r_1+r_2} </mrow> <mrow> \amp = \sum_{i=1}^{r_1+r_2-1}{h_i b_i}. </mrow> </md> </fn> <m>\sum_{i=1}^{r_1+r_2-1}{h_i b_i}</m>.
-            En particulier, dans cette base, <m>\log(u_{\tau})</m> s'écrit
+            En particulier, dans cette base, <m>\ell(u_{\tau})</m> s'écrit
         </p>
         <md>
-            \ell(u_{\tau})=\sum_{i=1}^{r_1}{\log |\sigma_i(u_{\tau})|}\cdot b_i+\sum_{i=r_1+1}^{r_2-1}{\log |\sigma_i(u_{\tau})|^{2}}\cdot b_i
+            \ell(u_{\tau})=\sum_{i=1}^{r_1+r_2-1}\bigl(\log |\sigma_i(u_{\tau})|^{*_i}\bigr)b_i,\qquad *_i=\begin{cases}1 &amp; i\leq r_1,\\2 &amp; i>r_1.\end{cases}
         </md>
         <p>
             où l'on a numéroté <m>\{\sigma_1,\ldots,\sigma_{r_1}\}</m> les éléments de <m>\Sigma_1</m> et <m>\{\sigma_{r_1+1},\ldots,\sigma_{r_1+r_2}\}</m> les éléments de <m>\Sigma_2</m>.
@@ -205,7 +205,7 @@
         <title>Régulateur</title>
         <statement>
             <p>
-                Le <em>régulateur de <m>K</m></em> est le nombre réel positif <m>R_K:=[\ell(\mathcal{O}_K^{\times}):H_{\mathbb{Z}}]</m>.
+                Le <em>régulateur de <m>K</m></em> est le nombre réel positif <m>R_K:=\frac{\mathrm{covol}(\ell(\mathcal{O}_K^{\times}))}{\mathrm{covol}(H_{\mathbb{Z}})}</m>.
             </p>
         </statement>
     </definition>
@@ -248,12 +248,12 @@
         <ul>
             <li>
                 <p>
-                    Si <m>N_K(g)=1</m>, alors <m>g^{-1}=\frac{x}{2}-\frac{y}{2}\sqrt{d}</m> et donc <m>x=g+g^{-1} &gt; 1</m>, soit <m>x\geq 2</m>, puis <m>\frac{y}{\sqrt{d}}\geq \frac{x}{2}-1\geq 0</m>. 
+                    Si <m>N_K(g)=1</m>, alors <m>g^{-1}=\frac{x}{2}-\frac{y}{2}\sqrt{d}</m> et donc <m>x=g+g^{-1} &gt; 1</m>, soit <m>x\geq 2</m>, puis <m>y\sqrt{d}=g-g^{-1}\geq 0</m>. 
                 </p>
             </li>
             <li>
                 <p>
-                    Si <m>N_K(g)=-1</m>, alors <m>g^{-1}=-\frac{x}{2}+\frac{y}{2}\sqrt{d}</m> et donc <m>y\sqrt{d}=g+g^{-1}\geq 1</m>, soit <m>y &gt; 0</m>, puis <m>\frac{x}{2}\geq \frac{y}{2}\sqrt{d}-1 &gt; 0</m>.
+                    Si <m>N_K(g)=-1</m>, alors <m>g^{-1}=-\frac{x}{2}+\frac{y}{2}\sqrt{d}</m> et donc <m>y\sqrt{d}=g+g^{-1}\geq 1</m>, soit <m>y &gt; 0</m>, puis <m>x=g-g^{-1}\geq 0</m>.
                 </p>
             </li>
         </ul>
@@ -265,13 +265,13 @@
     <example>
         <title>Régulateur de quelques corps quadratiques réels</title>
         <p>
-            Soit <m>K=\mathbb{Q}(\sqrt{2})</m>. L'équation de Pell-Fermat associée est <m>x^2-2y^2=\pm 4</m>. La plus petite solution entière de cette équation est <m>(x,y)=(2,2)</m>. En conséquence, une unité fondamentale de <m>\mathbb{Q}(\sqrt{2})</m> est <m>1+\sqrt{2}</m>. Le régulateur de <m>K</m> est alors égal à <m>R_{\mathbb{Q}(\sqrt{2})}=\log(1+\sqrt{2})\approx 0.881</m>.
+            Soit <m>K=\mathbb{Q}(\sqrt{2})</m>. L'équation de Pell-Fermat associée est <m>x^2-2y^2=\pm 4</m>. La solution donnant la plus petite unité strictement supérieure à <m>1</m> est <m>(x,y)=(2,2)</m>. En conséquence, une unité fondamentale de <m>\mathbb{Q}(\sqrt{2})</m> est <m>1+\sqrt{2}</m>. Le régulateur de <m>K</m> est alors égal à <m>R_{\mathbb{Q}(\sqrt{2})}=\log(1+\sqrt{2})\approx 0.881</m>.
         </p>
         <p>
-            Soit <m>K=\mathbb{Q}(\sqrt{3})</m>. L'équation de Pell-Fermat associée est <m>x^2-3y^2=\pm 4</m>. La plus petite solution de cette équation est <m>(x,y)=(2,4)</m>. En conséquence, une unité fondamentale de <m>\mathbb{Q}(\sqrt{3})</m> est <m>1+2\sqrt{3}</m>. Le régulateur de <m>K</m> est alors égal à <m>R_{\mathbb{Q}(\sqrt{3})}=\log(1+2\sqrt{3})\approx 1.496</m>.
+            Soit <m>K=\mathbb{Q}(\sqrt{3})</m>. L'équation de Pell-Fermat associée est <m>x^2-3y^2=\pm 4</m>. La solution donnant la plus petite unité strictement supérieure à <m>1</m> est <m>(x,y)=(4,2)</m>. En conséquence, une unité fondamentale de <m>\mathbb{Q}(\sqrt{3})</m> est <m>2+\sqrt{3}</m>. Le régulateur de <m>K</m> est alors égal à <m>R_{\mathbb{Q}(\sqrt{3})}=\log(2+\sqrt{3})\approx 1.317</m>.
         </p>
         <p>
-            Soit <m>K=\mathbb{Q}(\sqrt{5})</m>. L'équation de Pell-Fermat associée est <m>x^2-5y^2=\pm 4</m>. La plus petite solution entière de cette équation est <m>(x,y)=(1,1)</m>. En conséquence, une unité fondamentale de <m>\mathbb{Q}(\sqrt{5})</m> est <m>\frac{1+\sqrt{5}}{2}</m>. Le régulateur de <m>K</m> est alors égal à <m>R_{\mathbb{Q}(\sqrt{5})}=\log\left(\frac{1+\sqrt{5}}{2}\right)\approx 0.174</m>.
+            Soit <m>K=\mathbb{Q}(\sqrt{5})</m>. L'équation de Pell-Fermat associée est <m>x^2-5y^2=\pm 4</m>. La solution donnant la plus petite unité strictement supérieure à <m>1</m> est <m>(x,y)=(1,1)</m>. En conséquence, une unité fondamentale de <m>\mathbb{Q}(\sqrt{5})</m> est <m>\frac{1+\sqrt{5}}{2}</m>. Le régulateur de <m>K</m> est alors égal à <m>R_{\mathbb{Q}(\sqrt{5})}=\log\left(\frac{1+\sqrt{5}}{2}\right)\approx 0.481</m>.
         </p>
     </example>
 </section>
@@ -279,6 +279,8 @@
 <section xml:id="sec-zeta-dedekind">
     <title>Fonction zêta de Dedekind</title>
     
+    <subsection xml:id="subsec-formule-nombre-classes">
+    <title>Convergence et formule du nombre de classes</title>
     <p>
         Soit <m>K</m> un corps de nombres. La <em>fonction zêta de Dedekind de <m>K</m></em> en <m>s</m> est la série 
     </p>
@@ -291,31 +293,21 @@
 
     <remark xml:id="rem-convergence-series-dirichlet">
         <title>Convergence des séries de Dirichlet</title>
-        <p>
-            Soit <m>(a_n)_{n\geq 1}</m> une suite de nombres complexes. Si les sommes partielles <m>\sum_{N &gt; n\geq 1}{a_n}</m> sont <m>O(N^c)</m> pour un nombre réel <m>c</m>, alors la série de Dirichlet correspondante
-        </p>
-        <md>
-            L((a_n)_n,s)=\sum_{n=1}^{\infty}{\frac{a_n}{n^s}}
-        </md>
-        <p>
-            converge vers une fonction holomorphe sur le demi-plan <m>\mathrm{Re}(s) &gt; c</m>.
-        </p>
-        <p>
-            Pour le voir, on peut utiliser le critère de Cauchy uniforme en montrant que les sommes partielles <m>\sum_{N &gt; n\geq M}{a_n n^{-s}}</m> tendent vers zéro uniformément sur les compacts du domaine <m>\mathrm{Re}(s)\geq \sigma</m> pour <m>\sigma &gt; c</m>. En posant <m>A_N:=\sum_{N &gt; n\geq 1}{a_n}</m>, la formule de sommation par parties (ou <em>transformation d'Abel</em>) donne
-        </p>
-        <md>
-            \sum_{N &gt; n\geq M}{\frac{a_n}{n^s}}=\frac{A_N}{N^s}-\frac{A_M}{M^s}+\sum_{N &gt; n\geq M}{A_{n+1}\left(\frac{1}{n^s}-\frac{1}{(n+1)^s}\right)}.
-        </md>
-        <p>
-            On majore ensuite <m>n^{-s}-(n+1)^{-s}=s\int_{n}^{n+1}{t^{-s-1}dt}</m> par <m>|s|n^{-\sigma-1}</m>, puis <m>|s|\sum_{N &gt; n\geq M}{|A_n|n^{-\sigma-1}}</m> par <m>\frac{C |s|}{\sigma-c}N^{c-\sigma}</m> pour une certaine constante <m>C &gt; 0</m>, expression qui tend vers zéro uniformément sur les compacts du domaine <m>\mathrm{Re}(s)\geq \sigma</m> lorsque <m>N</m> tend vers l'infini. 
-        </p>
+        <p>Soit <m>(a_n)_{n\geq1}</m> une suite complexe et <m>c\geq0</m>. Si <m>A(x):=\sum_{1\leq n\leq x}a_n=O(x^c)</m>, la série
+        <m>L((a_n)_n,s)=\sum_{n\geq1}a_n n^{-s}</m> converge uniformément sur tout compact du demi-plan <m>\operatorname{Re}(s)>c</m> et y définit une fonction holomorphe.</p>
+        <p>En effet, pour des entiers <m>N>M\geq1</m>, la sommation d'Abel donne</p>
+        <me>\sum_{M&lt;n\leq N}\frac{a_n}{n^s}
+        =A(N)N^{-s}-A(M)M^{-s}+s\int_M^N A(t)t^{-s-1}\,dt.</me>
+        <p>Sur un compact de ce demi-plan, choisissons <m>\sigma>c</m> tel que <m>\operatorname{Re}(s)\geq\sigma</m>. Les termes de bord sont <m>O(M^{c-\sigma})</m>, uniformément pour <m>N>M</m>, et l'intégrale est majorée en valeur absolue par
+        <m>C|s|\int_M^\infty t^{c-\sigma-1}\,dt=\frac{C|s|}{\sigma-c}M^{c-\sigma}</m>.
+        Le critère de Cauchy uniforme donne la conclusion.</p>
     </remark>
 
     <theorem xml:id="thm-formule-nombre-classes">
         <title>Formule du nombre de classes</title>
         <statement>
             <p>
-                La fonction <m>\zeta_K</m> converge uniformément vers une fonction holomorphe sur le demi-plan <m>\mathrm{Re}(s) &gt; 1</m> et s'étend méromorphiquement au demi-plan <m>\mathrm{Re}(s) &gt; \frac{1}{2}</m> avec un pôle simple en <m>s=1</m>. Son résidu se calcule par la formule :
+                La fonction <m>\zeta_K</m> converge uniformément sur tout compact vers une fonction holomorphe sur le demi-plan <m>\mathrm{Re}(s) &gt; 1</m> et s'étend méromorphiquement au demi-plan <m>\mathrm{Re}(s) &gt; \frac{1}{2}</m> avec un pôle simple en <m>s=1</m>. Son résidu se calcule par la formule :
             </p>
             <md>
                 \lim_{s\to 1}~(s-1)\zeta_K(s)=\frac{2^{r_1}(2\pi)^{r_2}h_K R_K}{w_K \sqrt{|\Delta_K|}}.
@@ -353,16 +345,16 @@
            de sorte que <m>\zeta_K(s)=\sum_{C\in \mathrm{Cl}(\mathcal{O}_K)}{\zeta_C(s)}</m> en partitionant les ideaux selon leur classe dans <m>\mathrm{Cl}(\mathcal{O}_K)</m>.  Le prolongement de la série <m>\zeta_K</m> ainsi que le calcule de son résidu découlent alors de l'estimation suivante :
         </p>
         <men xml:id="eqn-compte-ideaux">
-            \zeta_C(s)=\frac{2\pi N}{w_K\sqrt{|\Delta_K|}}+O(\sqrt{N}).
+            \sum_{n=1}^{N}a_{n,C}=\frac{2\pi N}{w_K\sqrt{|\Delta_K|}}+O(\sqrt{N}).
         </men>
         <p>
-            En effet, en posant <m>b_n=a_{n,C}-\frac{2\pi}{w_K\sqrt{|\Delta_K|}} n</m>, on obtiendrait
+            En effet, en posant <m>b_n=a_{n,C}-\frac{2\pi}{w_K\sqrt{|\Delta_K|}}</m>, on obtiendrait
         </p>
         <men xml:id="eqn-zeta-pole">
             L((b_n)_{n},s)=\zeta_C(s)-\frac{2\pi}{w_K\sqrt{|\Delta_K|}}\zeta(s)
         </men>
         <p>
-            et, comme <m>\sum_{n=1}^{N}{b_n}=O(\sqrt{N})</m>, la série <m>L((b_n)_n,s)</m> converge uniformément vers une fonction holomorphe sur le domaine <m>\mathrm{Re}(s) &gt; \frac{1}{2}</m> d'après la <xref ref="rem-convergence-series-dirichlet"/>. Comme <m>\lim_{s\to 1}(s-1)\zeta(s)=1</m>, le théorème s'en déduit.
+            et, comme <m>\sum_{n=1}^{N}{b_n}=O(\sqrt{N})</m>, la série <m>L((b_n)_n,s)</m> converge uniformément sur tout compact vers une fonction holomorphe sur le domaine <m>\mathrm{Re}(s) &gt; \frac{1}{2}</m> d'après la <xref ref="rem-convergence-series-dirichlet"/>. Comme <m>\lim_{s\to 1}(s-1)\zeta(s)=1</m>, le théorème s'en déduit.
         </p>
         <p>
             Démontrer l'estimation <xref ref="eqn-compte-ideaux"/> revient à compter les idéaux de norme donnée dans une classe donnée. Le lemme suivant permet de se ramener au comptage d'idéaux principaux.
@@ -376,21 +368,22 @@
         </lemma>
         <proof>
             <p>
-                L'application est bien définie car, pour <m>I</m> dans la classe <m>C</m>, <m>[IJ]=[I][J]=1</m> et donc <m>IJ</m> est principal (<em>c.f.</em> <xref ref="prop-principal-classetrivial"/>). Que <m>IJ</m> soit de norme <m>nN(J)</m> si <m>I</m> est de norme <m>n</m> découle de la multiplicativté de la norme (<em>c.f.</em> <xref ref="cor-multiplicativite-norme"/>). Elle est injective par simplification (<em>c.f.</em> <xref ref="cor-contenir-cest-diviser"/>). Enfin, elle est aussi surjective : si <m>I'\subset J</m> désigne un idéal principal de norme <m>nN(J)</m>, alors comme contenir c'est diviser (<em>c.f.</em> <xref ref="cor-contenir-cest-diviser"/>) il existe <m>I</m> tel que <m>I'=IJ</m>. Comme <m>I</m> est principal, on trouve que <m>I\in C^{-1}</m>; par multiplicativité de la norme, <m>N(I)=n</m>.
+                L'application est bien définie car, pour <m>I</m> dans la classe <m>C</m>, <m>[IJ]=[I][J]=1</m> et donc <m>IJ</m> est principal (<em>c.f.</em> <xref ref="prop-principal-classetrivial"/>). Que <m>IJ</m> soit de norme <m>nN(J)</m> si <m>I</m> est de norme <m>n</m> découle de la multiplicativté de la norme (<em>c.f.</em> <xref ref="cor-multiplicativite-norme"/>). Elle est injective par simplification (<em>c.f.</em> <xref ref="cor-contenir-cest-diviser"/>). Enfin, elle est aussi surjective : si <m>I'\subset J</m> désigne un idéal principal de norme <m>nN(J)</m>, alors comme contenir c'est diviser (<em>c.f.</em> <xref ref="cor-contenir-cest-diviser"/>) il existe <m>I</m> tel que <m>I'=IJ</m>. Comme <m>I'</m> est principal, on trouve <m>[I]=[J]^{-1}=C</m>; par multiplicativité de la norme, <m>N(I)=n</m>.
             </p>
         </proof>
 
         <p>
-            Démontrons enfin l'estimation <xref ref="eqn-compte-ideaux"/>. Soit <m>J</m> un idéal dans la classe <m>C^{-1}</m>. D'après le lemme précédent, la quantité <m>\sum_{n=1}^N{a_{n,C}}</m> est égale à au nombre d'idéaux principaux inclus dans <m>J</m> de norme <m>\leq N\cdot N(J)</m>. Il revient au même de compter les générateurs à unités près - c-à-d à <m>\mu(K)</m> près - à savoir les <m>z\in J \subset \mathbb{C}</m> dans la boule <m>B_{\sqrt{N \cdot N(J)}}\subset \mathbb{C}</m> de centre <m>0</m> et de rayon <m>\sqrt{N \cdot N(J)}</m>. On trouve alors
+            Démontrons enfin l'estimation <xref ref="eqn-compte-ideaux"/>. Soit <m>J</m> un idéal dans la classe <m>C^{-1}</m>. D'après le lemme précédent, la quantité <m>\sum_{n=1}^N{a_{n,C}}</m> est égale à au nombre d'idéaux principaux inclus dans <m>J</m> de norme <m>\leq N\cdot N(J)</m>. Il revient au même de compter les générateurs à unités près - c-à-d à <m>\mu(K)</m> près - à savoir les <m>z\in J\setminus\{0\}\subset \mathbb{C}</m> dans la boule <m>B_{\sqrt{N \cdot N(J)}}\subset \mathbb{C}</m> de centre <m>0</m> et de rayon <m>\sqrt{N \cdot N(J)}</m>. On trouve alors
         </p>
         <md>
-            \sum_{n=1}^N{a_{n,C}}=\frac{|J\cap B_{\sqrt{N \cdot N(J)}}|}{w_K}.
+            \sum_{n=1}^N{a_{n,C}}=\frac{|J\cap B_{\sqrt{N \cdot N(J)}}|-1}{w_K}.
         </md>
         <p>
             On déduit alors <xref ref="eqn-compte-ideaux"/> du <xref ref="lem-comptage-points"/> démontré en appendice (dans les notations du lemme, <m>v(r)=\pi r^2</m> et donc <m>v'(r)=O(r)</m>).
         </p>
     </proof>
 
+    </subsection>
     <subsection xml:id="subsec-">
         <title>Produits eulériens</title>
         
@@ -463,29 +456,10 @@
                     </p>
                 </li>
             </ul>
-            <p>
-                Cela conclut le cas <m>p</m> impair. Le cas <m>p=2</m> se traite à la main : les polynômes de degré <m>2</m> dans <m>\mathbb{F}_2[X]</m> sont
-            </p>
-            <ul>
-                <li>
-                    <p>
-                        L'unique polynôme irréductible est <m>X^2+X+1</m>, de discriminant <m>\Delta_K=-3</m>,
-                    </p>
-                </li>
-                <li>
-                    <p>
-                        L'unique polynôme scindé à racines disctinctes <m>X(X+1)</m>, de discriminant <m>\Delta_K=1</m>,
-                    </p>
-                </li>
-                <li>
-                    <p>
-                        Les deux polynômes à racines doubles<m>X^2</m> et <m>(X+1)^2</m>, de discriminant respectifs <m>\Delta_K=0</m> et <m>\Delta_K=-4</m>.
-                    </p>
-                </li>
-            </ul>
-            <p>
-                On conclut en comparant avec <xref ref="eqn-symbole-Kronecker"/>.
-            </p>
+            <p>Pour <m>p=2</m>, raisonnons sur les coefficients entiers <m>a,b</m>. Si <m>a</m> est pair, alors <m>\Delta_K=a^2-4b</m> est pair et la réduction <m>X^2+b</m> a une racine double. Si <m>a</m> est impair, alors <m>a^2\equiv1\pmod8</m> :
+            pour <m>b</m> pair, <m>\Delta_K\equiv1\pmod8</m> et la réduction est <m>X(X+1)</m>;
+            pour <m>b</m> impair, <m>\Delta_K\equiv5\pmod8</m> et la réduction est <m>X^2+X+1</m>, irréductible.
+            Cela donne exactement les trois valeurs du symbole <xref ref="eqn-symbole-Kronecker"/>.</p>
         </proof>
 
         <p>
@@ -505,7 +479,7 @@
             <md>
                 <mrow> \zeta_K(s) \amp =\prod_{P\subset \mathcal{O}_K}{\left(1-N(P)^{-s}\right)^{-1}} </mrow>
                 <mrow> \amp =\prod_{\left(\frac{\Delta_K}{p}\right)=-1}{(1-p^{-2s})}^{-1} \prod_{\left(\frac{\Delta_K}{p}\right)=1}{(1-p^{-s})}^{-2} \prod_{\left(\frac{\Delta_K}{p}\right)=0}{(1-p^{-s})}^{-1}  </mrow>
-                <mrow> \amp =\prod_{\left(\frac{\Delta_K}{p}\right)=-1}{(1-p^{-s})^{-1}(1+p^{-s})}^{-1} \prod_{\left(\frac{\Delta_K}{p}\right)=1}{(1-p^{-s})^{-2}} \prod_{p|\Delta_K}{(1-p^{-s})}^{-1}</mrow>
+                <mrow> \amp =\prod_{\left(\frac{\Delta_K}{p}\right)=-1}{(1-p^{-s})^{-1}(1+p^{-s})^{-1}} \prod_{\left(\frac{\Delta_K}{p}\right)=1}{(1-p^{-s})^{-2}} \prod_{p|\Delta_K}{(1-p^{-s})}^{-1}</mrow>
                 <mrow> \amp =\zeta(s)L(\left(\frac{\Delta_K}{\cdot}\right),s) </mrow>
             </md>
             <p>
@@ -515,10 +489,10 @@
 
         <remark>
             <p>
-                Si <m>\chi:(\mathbb{Z}/D\mathbb{Z})^{\times} \to \{\pm 1\}</m> est un caractère de Dirichlet réel modulo <m>D</m> impair (<em>c-à-d</em> <m>\chi(-1)=-1</m>), alors il existe une formule close pour <m>L(\chi,1)</m> : 
+                Si <m>\chi:(\mathbb{Z}/D\mathbb{Z})^{\times} \to \{\pm 1\}</m> est un caractère de Dirichlet réel primitif de conducteur <m>D&gt;0</m>, de parité impaire (<em>c-à-d</em> <m>\chi(-1)=-1</m>), alors il existe une formule close pour <m>L(\chi,1)</m> : 
             </p>
             <md>
-                L(\chi,1)=\frac{\pi}{\sqrt{D}(2-\chi(2))}\sum_{1\leq k &lt; -\frac{D}{2}}{ \chi(k)}.
+                L(\chi,1)=\frac{\pi}{\sqrt{D}(2-\chi(2))}\sum_{1\leq k &lt; \frac{D}{2}}{ \chi(k)}.
             </md>
             <p>
                 Combiné à la formule du nombre de classes, elle permet de calculer le cardinal du groupe de classes <m>h_K</m> lorsque <m>K</m> est un corps quadratique imaginaire de discriminant <m>\Delta_K</m>. On a alors :
