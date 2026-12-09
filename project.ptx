@@ -7,6 +7,7 @@
   <targets>
     <target name="web" format="html" />
     <target name="print" format="latex" />
+    <target name="pdf" format="pdf" output-dir="pdf" output-filename="theorie-algebrique-des-nombres-2026-2027.pdf" />
   </targets>
 </project>
 

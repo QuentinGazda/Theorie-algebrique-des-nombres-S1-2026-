@@ -6,7 +6,8 @@
 <!-- solutions in the next. Then there is an appendix -->
 <!-- with all notation generated, and finally the index. -->
 <backmatter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="backmatter">
-  <title>Backmatter</title>
+  <title>Annexes et références</title>
+  <xi:include href="./appendice.ptx" />
 
   <!-- <solutions divisional="hint"> <title>Selected Hints</title> </solutions> -->
 
@@ -17,7 +18,7 @@
   <!-- <index> <title>Index</title> <index-list/> </index> -->
 
   <references xml:id="references">
-    <title>References</title>
+    <title>Références</title>
 
     <biblio type="bibtex" xml:id="chambertloir">
       <author>Antoine Chambert-Loir</author>

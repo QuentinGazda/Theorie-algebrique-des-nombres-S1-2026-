@@ -21,14 +21,14 @@ on:
 jobs:
     build:
         runs-on: ubuntu-latest
-        container: oscarlevin/pretext-full
+        container: oscarlevin/pretext-full@sha256:c93aca66c779e711a2581a17dc51a904caffb812e098f2bbbfc1b6085cf30f89
 
         steps:
             - name: Checkout source
               uses: actions/checkout@v4
 
             - name: install deps
-              run: pip install -r requirements.txt
+              run: pip install -r requirements.txt --break-system-packages
 
             - name: set up node
               uses: actions/setup-node@v4
@@ -38,18 +38,32 @@ jobs:
             - name: install local ptx files
               run: pretext --version
 
-            - name: build deploy targets
+            - name: check source and mathematical tables
+              run: python scripts/check_course.py
+
+            - name: install PDF dependency
+              # This container uses TeX Live 2025; keep its package repository compatible.
               run: |
-                version="$(pretext --version)"
-                major="$(echo $version | cut -d '.' -f 1)"
-                minor="$(echo $version | cut -d '.' -f 2)"
-                if [ "$major" -ge 2 -a "$minor" -ge 5 ]; then
-                    echo "PreTeXt version is 2.5 or greater; using new build command"
-                    pretext build --deploys
-                else
-                    echo "PreTeXt version is less than 2.5, using old build command"
-                    pretext build
-                fi
+                tlmgr option repository https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2025/tlnet-final
+                tlmgr update --self
+                tlmgr install footnotehyper
+
+            - name: build course
+              run: |
+                pretext build web
+                pretext build print
+                pretext build pdf
+                test -s output/web/my-great-book.html
+                test -s output/print/main.tex
+                test -s output/pdf/theorie-algebrique-des-nombres-2026-2027.pdf
+
+            - name: Bundle course PDF
+              uses: actions/upload-artifact@v4
+              with:
+                  name: cours-2026-2027-pdf
+                  path: output/pdf/theorie-algebrique-des-nombres-2026-2027.pdf
+                  if-no-files-found: error
+
             - name: stage deployment
               run: pretext deploy --stage-only
 

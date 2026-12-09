@@ -49,7 +49,7 @@
 
       <p> Nous désignerons par <m>\overline{\mathbb{Q}} \subset \mathbb{C}</m> le sous-ensemble des nombres algébriques et par <m>\overline{\mathbb{Z}}\subset \mathbb{C}</m> le sous-ensemble des entiers algébriques. Nous avons <m>\overline{\mathbb{Z}}\subset \overline{\mathbb{Q}}</m>. Nous énumérons quelques propriétés immédiates de ces sous-ensembles: </p>
 <ol>
-  <li><m>(\mathbb{Q}\subset \overline{\mathbb{Q}})</m>. Les nombres rationels sont algébriques. En effet, si <m>q\in \mathbb{Q}</m> est un nombre rationel, alors le polynôme <m>P(X)=X-q</m> est à coefficients rationels et vérifie <m>P(q)=0</m>. 
+  <li><m>(\mathbb{Q}\subset \overline{\mathbb{Q}})</m>. Les nombres rationnels sont algébriques. En effet, si <m>q\in \mathbb{Q}</m> est un nombre rationnel, alors le polynôme <m>P(X)=X-q</m> est à coefficients rationnels et vérifie <m>P(q)=0</m>. 
   </li>
   <li><m>(\mathbb{Z}\subset \overline{\mathbb{Z}})</m>. Le même argument montre que les nombres entiers sont des entiers algébriques.
   </li>
@@ -64,7 +64,7 @@
 </lemma>
 <proof>
   <p>
-    Soit <m>P(X)=X^n+q_{n-1}X^{n-1}+\ldots+q_0\in \mathbb{Q}[X]</m> un polynôme unitaire qui annule <m>\alpha</m>. Soit <m>d>0</m> choisi de sorte que <m>dq_i\in \mathbb{Z}</m> pour tout <m>i\in \{0,\ldots,n-1\}</m> (autrement dit le dénominateur de chaque <m>d_i</m> divise <m>d</m>). Alors    Alors 
+    Soit <m>P(X)=X^n+q_{n-1}X^{n-1}+\ldots+q_0\in \mathbb{Q}[X]</m> un polynôme unitaire qui annule <m>\alpha</m>. Soit <m>d>0</m> choisi de sorte que <m>dq_i\in \mathbb{Z}</m> pour tout <m>i\in \{0,\ldots,n-1\}</m> (autrement dit le dénominateur de chaque <m>q_i</m> divise <m>d</m>). Alors 
     <md>
       (d\alpha)^n +dq_{n-1}(d\alpha)^{n-1}+\ldots+d^n q_0=d^nP(\alpha)=0
     </md>
@@ -73,7 +73,7 @@
 </proof>
 
 <p>
-  L'opposé d'un nombre/entier algébrique est encore un nombre/entier algébrique. En effet si <m>\alpha\in \overline{\mathbb{Q}}</m> (respectivement <m>\overline{\mathbb{Z}}</m>) est annulé par un polynôme non nul <m>P(X)\in \mathbb{Q}[X]</m>, alors le polynôme <m>P(-X)</m> annule <m>-\alpha</m>.
+  L'opposé d'un nombre/entier algébrique est encore un nombre/entier algébrique. En effet si <m>\alpha\in \overline{\mathbb{Q}}</m> (respectivement <m>\overline{\mathbb{Z}}</m>) est annulé par un polynôme non nul <m>P(X)\in \mathbb{Q}[X]</m>, alors le polynôme <m>P(-X)</m> annule <m>-\alpha</m>. Dans le cas entier, on choisit <m>P</m> unitaire dans <m>\mathbb{Z}[X]</m> et l'on utilise le polynôme unitaire <m>(-1)^{\deg P}P(-X)</m>.
 </p>
 
 <p>
@@ -92,13 +92,13 @@
   <p>
 <em>Inverse.</em> Soit <m>\alpha\in \overline{\mathbb{Q}}^{\times}</m>. Si <m>P(X)=a_nX^n+\cdots +a_0 \in \mathbb{Q}[X]</m> est un polynôme non nul tel que <m>P(\alpha)=0</m>, alors
 <me>
-0 = a_n\alpha^n+a_{n-1}\alpha^n \cdots +a_1\alpha +a_0
+0 = a_n\alpha^n+a_{n-1}\alpha^{n-1}+\cdots +a_1\alpha +a_0
 </me>
 et en divisant cette relation par <m>\alpha^n</m>, on obtient:
 <me>
-0 = a_n+a_{n-1}\frac{1}{\alpha} \cdots +a_1\frac{1}{\alpha^{n-1}} +a_0\frac{1}{\alpha^n}.
+0 = a_n+a_{n-1}\frac{1}{\alpha}+\cdots +a_1\frac{1}{\alpha^{n-1}} +a_0\frac{1}{\alpha^n}.
 </me>
-En conséquence, le polynôme <m>Q(X):=a_0 X^n+a_1 X^{n-1}+\ldots+a_n</m> est non nul, à coefficients rationels et annulateur de <m>1/\alpha</m>. Ainsi <m>1/\alpha\in \overline{\mathbb{Q}}</m>.
+En conséquence, le polynôme <m>Q(X):=a_0 X^n+a_1 X^{n-1}+\ldots+a_n</m> est non nul, à coefficients rationnels et annulateur de <m>1/\alpha</m>. Ainsi <m>1/\alpha\in \overline{\mathbb{Q}}</m>.
 </p>
 
 <p>
@@ -117,13 +117,13 @@ Si <m>\Pi(X)\in k[X]</m> est le polynôme caractéristique de <m>A</m>, alors <m
 <proof>
   <title>Preuve du <xref ref="lem-generalisation-CH"/></title>
 <p>
-  Si <m>(v_1,\ldots, v_n)</m> formait une base de <m>V</m>, alors <m>A</m> serait la matrice de <m>f</m> dans cette base et l'on pourrait conclure par le théorème de Cayley-Hamilton. Pour le cas général, on considère le morphisme <m>k</m>-linéaire <m>u:K^n \to V</m> qui envoie les vecteurs de la base canonique vers ceux de <m>(v_1,\ldots, v_n)</m> et considère l'endormorphisme <m>F:K^n \to K^n</m> représenté par <m>A</m>. Par construction, on a <m>u\circ F=f\circ u</m>.
+  Si <m>(v_1,\ldots, v_n)</m> formait une base de <m>V</m>, alors <m>A</m> serait la matrice de <m>f</m> dans cette base et l'on pourrait conclure par le théorème de Cayley-Hamilton. Pour le cas général, on considère le morphisme <m>k</m>-linéaire <m>u:k^n \to V</m> qui envoie les vecteurs de la base canonique vers ceux de <m>(v_1,\ldots, v_n)</m> et considère l'endormorphisme <m>F:k^n \to k^n</m> représenté par <m>A</m>. Par construction, on a <m>u\circ F=f\circ u</m>.
 
 Par Cayley-Hamilton, on a <m>\Pi(F)=0</m> et donc:
 <me>
 0=u\circ \Pi(F)=\Pi(f)\circ u.
 </me>
-Mais <m>u</m> est surjective car <m>(v_1,\ldots, v_n)</m> est génératrice, et donc l'opération ``composition par <m>u</m>'' est simplifiable à droite. Ainsi <m>P(f)=0</m>.
+Mais <m>u</m> est surjective car <m>(v_1,\ldots, v_n)</m> est génératrice, et donc l'opération ``composition par <m>u</m>'' est simplifiable à droite. Ainsi <m>\Pi(f)=0</m>.
 </p>
 </proof>
 
@@ -132,15 +132,15 @@ Soient <m>x</m> et <m>y</m> deux nombres algébriques. Soient <m>P(X), Q(X)\in \
 </p>
 
 <p>
-Soit <m>z=x+y</m> ou <m>z=xy</m>. La multiplication par <m>z</m> stabilise l'espace <m>V</m> et en définit donc un endomorphisme <m>\mathbb{Q}</m>-linéaire. Soit <m>A</m> la matrice carrée <m>(a_{(i,j),(k,l)})</m> de taille <m>\deg(P)\deg(Q)</m> où les coefficients <m>a_{(i,j),(k,l)}</m> sont tels que
+Soit <m>z=x+y</m> ou <m>z=xy</m>. La multiplication par <m>z</m> stabilise l'espace <m>V</m> et en définit donc un endomorphisme <m>\mathbb{Q}</m>-linéaire. Soit <m>A</m> la matrice carrée <m>(a_{(k,l),(i,j)})</m> de taille <m>\deg(P)\deg(Q)</m> où les coefficients <m>a_{(k,l),(i,j)}</m> sont tels que
 <me>
-z\cdot x^iy^j=\sum_{\substack{(k,l) \\ 0\leq k&lt; \deg(P) \\ 0\leq j &lt; \deg(Q)}}{a_{(i,j),(k,l)} x^k y^l}.
+z\cdot x^iy^j=\sum_{\substack{(k,l) \\ 0\leq k&lt; \deg(P) \\ 0\leq l &lt; \deg(Q)}}{a_{(k,l),(i,j)} x^k y^l}.
 </me>
 On peut alors appliquer le <xref ref="lem-generalisation-CH"/> à l'endomorphisme <m>f=z\cdot </m> de l'espace <m>V</m> pour en déduire que la multiplication par <m>\Pi(z)</m> sur <m>V</m> est l'endomorphisme nul, où <m>\Pi(X)\in \mathbb{Q}[X]</m> est le polynôme caractéristique de <m>A</m>. En particulier, <m>\Pi(z)=0</m> comme nombre et <m>z\in \overline{\mathbb{Q}}</m>. 
 </p>
 
 <p>
-Si <m>x</m> et <m>y</m> sont des entiers algébriques, alors <m>A</m> est une matrice à coefficients entiers et comme <m>\Pi(X)</m> est unitaire on obtient <m>z\in \overline{\mathbb{Z}}</m>.
+Si <m>x</m> et <m>y</m> sont des entiers algébriques, on choisit <m>P</m> et <m>Q</m> unitaires à coefficients entiers. Les réductions des puissances par ces polynômes permettent alors de choisir <m>A</m> à coefficients entiers et comme <m>\Pi(X)</m> est unitaire on obtient <m>z\in \overline{\mathbb{Z}}</m>.
 </p>
 </proof>
 
@@ -184,7 +184,7 @@ Le polynôme caractéristique de la matrice
 <section xml:id="sec-polynome-minimal">
   <title>Polynôme minimal d'un nombre algébrique</title>
 
-  <p>Un polynôme annulateur d'un nombre algébrique n'est jamais unique. Si <m>z</m> est un nombre algébrique, l'ensemble des polynômes à coefficients rationels qui s'annulent en <m>z</m> forme un idéal <m>I_z</m> de <m>\mathbb{Q}[X]</m>. Comme <m>\mathbb{Q}[X]</m> est un anneau euclidien, ses idéaux, et en particulier <m>I_z</m>, sont principaux.</p>
+  <p>Un polynôme annulateur d'un nombre algébrique n'est jamais unique. Si <m>z</m> est un nombre algébrique, l'ensemble des polynômes à coefficients rationnels qui s'annulent en <m>z</m> forme un idéal <m>I_z</m> de <m>\mathbb{Q}[X]</m>. Comme <m>\mathbb{Q}[X]</m> est un anneau euclidien, ses idéaux, et en particulier <m>I_z</m>, sont principaux.</p>
 
   <definition>
     <title>Polynôme minimal</title>
@@ -198,7 +198,7 @@ Le polynôme caractéristique de la matrice
 
   <ul>
     <li><p>Tout polynôme annulateur de <m>z</m> est donc multiple de son polynôme minimal.</p></li>
-    <li><p>Les polynômes minimaux sont irréductibles dans <m>\mathbb{Q}[X]</m> (et dans <m>\mathbb{Z}[X]</m>). En effet, si le polynôme minimal se décompose comme produit de deux polynômes de degrés strictement positifs, alors l'un deux doit annuler <m>z</m>; mais, en comparant les degrés, il ne peut être multiple du polynôme minimal, d'où la contradiction.</p></li>
+    <li><p>Les polynômes minimaux sont irréductibles dans <m>\mathbb{Q}[X]</m> (et dans <m>\mathbb{Z}[X]</m> lorsqu'ils sont à coefficients entiers). En effet, si le polynôme minimal se décompose comme produit de deux polynômes de degrés strictement positifs, alors l'un deux doit annuler <m>z</m>; mais, en comparant les degrés, il ne peut être multiple du polynôme minimal, d'où la contradiction.</p></li>
     <li>
       <p>
         Un polynôme unitaire annulateur de <m>z</m> qui est irréductible est forcément le polynôme minimal de <m>z</m>. En effet, s'il n'était pas le polynôme minimal, ce dernier le diviserait strictement, contredisant ainsi son irréductibilité.
@@ -217,7 +217,7 @@ Le polynôme caractéristique de la matrice
         <p> Le polynôme minimal de <m>\frac{1 + \sqrt{-3}}{2}</m> est <m>X^2 - X + 1</m>. </p>
       </li>
       <li>
-        <p> Le polynôme minimal de <m>\frac{3}{2}</m> est <m>2X - 3</m>. </p>
+        <p> Le polynôme minimal de <m>\frac{3}{2}</m> est <m>X - \frac{3}{2}</m>. </p>
       </li>
       <li>
         <p> Le polynôme minimal de <m>\sqrt{2} + \sqrt{3}</m> est <m>X^4 - 10X^2 + 1</m>. </p>
@@ -261,7 +261,7 @@ Le polynôme caractéristique de la matrice
 
     <me>(dQ(X)\pmod{p})\cdot (B(X)\pmod{p})= 0</me>
 
-    <p>dans l'anneau <m>(\mathbb{Z}/p\mathbb{Z})[X]</m>. Cet anneau est intègre <m>\mathbb{Z}/p\mathbb{Z}</m> est un corps) et <m>B(X)\pmod{p}</m> non nul (car <m>B(X)</m> fut supposé primitif). Cela implique <m>dQ(X)\equiv 0\pmod{p}</m>, soit que tous ses coefficients sont divisibles par <m>p</m>. Mais cela contredit la minimalité de <m>d</m>.</p>
+    <p>dans l'anneau <m>(\mathbb{Z}/p\mathbb{Z})[X]</m>. Cet anneau est intègre (car <m>\mathbb{Z}/p\mathbb{Z}</m> est un corps) et <m>B(X)\pmod{p}</m> non nul (car <m>B(X)</m> fut supposé primitif). Cela implique <m>dQ(X)\equiv 0\pmod{p}</m>, soit que tous ses coefficients sont divisibles par <m>p</m>. Mais cela contredit la minimalité de <m>d</m>.</p>
 
     <p>En conclusion, <m>d\geq 1</m> n'est divisible par aucun nombre premier, et donc <m>d=1</m>. Cela démontre l'<xref ref="item-divisibilite-dans-Z-X"/>.</p>
 
@@ -282,7 +282,7 @@ Le polynôme caractéristique de la matrice
   <title>Exemple d'application du critère d'intégralité</title>
   <p>Considérons le nombre d'or <m>\varphi=\frac{1+\sqrt{5}}{2}</m>. Son polynôme minimal est <m>X^2 - X - 1</m>, qui est à coefficients entiers. Par conséquent, <m>\varphi</m> est un entier algébrique.</p>
 
-  <p> Par contre, le polynôme minimal de <m>\frac{1+\sqrt{2}}{2}</m> est <m>2X^2 - 2X - 1</m>, qui n'est pas à coefficients entiers. Donc <m>\frac{1+\sqrt{2}}{2}</m> n'est pas un entier algébrique.</p>
+  <p> Par contre, le polynôme minimal de <m>\frac{1+\sqrt{2}}{2}</m> est <m>X^2 - X - \frac{1}{4}</m>, qui n'est pas à coefficients entiers. Donc <m>\frac{1+\sqrt{2}}{2}</m> n'est pas un entier algébrique.</p>
 </example>
 
 <p>Poursuivons avec quelques corollaires d'intégralité.</p>
@@ -292,7 +292,7 @@ Le polynôme caractéristique de la matrice
     <p>Soit <m>z</m> un nombre algébrique de polynôme minimal <m>X^n+a_{n-1} X^{n-1}+\ldots+a_1 X+a_0</m>.</p>
     <ol>
       <li xml:id="item-dz">
-        <p>Soit <m>d</m> un entier. Alors <m>dz</m> est un entier algébrique si, et seulement si <m>d^i a_{n-i}</m> est un entier pour tout <m>i\in \{0,\ldots,n\}</m>.</p>
+        <p>Soit <m>d</m> un entier. Alors <m>dz</m> est un entier algébrique si, et seulement si <m>d^i a_{n-i}</m> est un entier pour tout <m>i\in \{1,\ldots,n\}</m>.</p>
       </li>
       <li xml:id="item-inverse">
         <p>Si <m>z\neq 0</m> est un entier algébrique, alors <m>1/z</m> est aussi un entier algébrique si, et seulement si <m>a_0\in \{-1,1\}</m>.</p>
@@ -302,7 +302,7 @@ Le polynôme caractéristique de la matrice
 </corollary>
 
 <proof>
-  <p>Si l'on note <m>P(X)</m> le polynôme minimal de <m>z</m>, alors celui de <m>dz</m> est</p>
+  <p>Si <m>d=0</m>, la première assertion est immédiate. Supposons donc <m>d\neq 0</m>. Si l'on note <m>P(X)</m> le polynôme minimal de <m>z</m>, alors celui de <m>dz</m> est</p>
 
   <me>d^n P\left(\frac{X}{d}\right)=X^n+da_{n-1}X^{n-1}+\ldots+d^n a_0.</me>
 
@@ -373,19 +373,19 @@ Le polynôme caractéristique de la matrice
   </proposition>
 
   <proof>
-    <p>Soit <m>z</m> un nombre algébrique de degré <m>n</m> et de taille <m>\leq T</m>. On note <m>d:=\mathrm{den}(z)</m> son dénominateur et <m>z_1,\ldots,z_n</m> ses conjugués. Alors <m>d,|z_1|,\ldots,|z_n|\leq r</m>. Le polynôme minimal de l'entier algébrique <m>dz</m> s'écrit dans <m>\mathbb{C}[X]</m>:</p>
+    <p>Soit <m>z</m> un nombre algébrique de degré <m>n</m> et de taille <m>\leq r</m>. On note <m>d:=\mathrm{den}(z)</m> son dénominateur et <m>z_1,\ldots,z_n</m> ses conjugués. Alors <m>d,|z_1|,\ldots,|z_n|\leq r</m>. Le polynôme minimal de l'entier algébrique <m>dz</m> s'écrit dans <m>\mathbb{C}[X]</m>:</p>
 
     <me>\prod_{i=1}^n{(X-dz_i)}=X^n+a_{n-1}X^{n-1}+\ldots+a_1 X+a_0\in \mathbb{Z}[X].</me>
 
     <p>En développant le terme de gauche, on trouve</p>
 
-    <me>\text{pour tout }k\in \{0,\ldots,n-1\}:\quad (-1)^k a_k=\sum_{1\leq i_1&lt;\ldots &lt;i_k\leq n}{dz_{i_1}\cdots dz_{i_k}},</me>
+    <me>\text{pour tout }k\in \{1,\ldots,n\}:\quad (-1)^k a_{n-k}=\sum_{1\leq i_1&lt;\ldots &lt;i_k\leq n}{dz_{i_1}\cdots dz_{i_k}},</me>
 
     <p>puis, en utilisant l'inégalité triangulaire sur cette somme à <m>k</m> parmi <m>n</m> termes,</p>
 
-    <men xml:id="eq-borne">|a_k|\leq  \binom{n}{k} r^{2k}.</men>
+    <men xml:id="eq-borne">|a_{n-k}|\leq  \binom{n}{k} r^{2k}.</men>
 
-    <p>Comme <m>a_k\in \mathbb{Z}</m>, il n'y a qu'un nombre fini tels polynômes. On note <m>S_{n}(r)\subset \mathbb{C}</m> l'ensemble fini des racines complexes polynômes unitaires dont les coefficients sont entiers et vérifient les inégalités <xref ref="eq-borne"/>. Comme <m>cz\in S_n(r)</m> pour un certain entier <m>c\leq r</m> (prendre pour c le dénominateur de <m>z</m>), on trouve:</p>
+    <p>Comme <m>a_{n-k}\in \mathbb{Z}</m>, il n'y a qu'un nombre fini tels polynômes. On note <m>S_{n}(r)\subset \mathbb{C}</m> l'ensemble fini des racines complexes polynômes unitaires dont les coefficients sont entiers et vérifient les inégalités <xref ref="eq-borne"/>. Comme <m>cz\in S_n(r)</m> pour un certain entier <m>c\leq r</m> (prendre pour c le dénominateur de <m>z</m>), on trouve:</p>
 
     <me>z\in \bigcup_{\substack{c\in \mathbb{N}_{&gt;0} \\ c\leq r}}{\frac{1}{c}S_{n}(r)}</me>
 
@@ -429,11 +429,11 @@ Le polynôme caractéristique de la matrice
   <title>Nombres algébriques de degré deux</title>
 
   <p>
-    Dans cette section, on s'intéresse aux nombres algébriques de degré <m>2</m>. Les exemples élémentaires sont les <m>\sqrt{d}</m> où <m>d\neq 0</m> est un entier, positif ou négatif. Ici <m>\sqrt{d}</m> désignera la racine réelle positive si <m>d&gt;0</m> et <m>i\sqrt{-d}</m> si <m>d&lt;0</m>.
+    Dans cette section, on s'intéresse aux nombres algébriques de degré <m>2</m>. Les exemples élémentaires sont les <m>\sqrt{d}</m> où <m>d</m> est un entier non carré, positif ou négatif. Ici <m>\sqrt{d}</m> désignera la racine réelle positive si <m>d&gt;0</m> et <m>i\sqrt{-d}</m> si <m>d&lt;0</m>.
   </p>
 
   <p>
-    On désignera par <m>\mathbb{Q}(\sqrt{d})</m> le sous-ensemble de <m> \mathbb{C}</m> formé des nombres de la forme <m>a+b\sqrt{d}</m> avec <m>a,b\in \mathbb{Q}</m>. Comme <m>\mathbb{Q}(\sqrt{r^2d})=\mathbb{Q}(\sqrt{d})</m> pour <m>r</m> entier, on peut supposer que <m>d</m> est un entier sans facteur carré<fn><p>Cela signifie que <m>d\neq 1</m> et que <m>1</m> est l'unique carré positif qui divise <m>d</m>; autrement dit, les nombres premiers qui divisent <m>d</m> ne le divise qu'une fois.</p></fn>, ce que l'on fera ici.
+    On désignera par <m>\mathbb{Q}(\sqrt{d})</m> le sous-ensemble de <m> \mathbb{C}</m> formé des nombres de la forme <m>a+b\sqrt{d}</m> avec <m>a,b\in \mathbb{Q}</m>. Comme <m>\mathbb{Q}(\sqrt{r^2d})=\mathbb{Q}(\sqrt{d})</m> pour <m>r</m> entier non nul, on peut supposer que <m>d</m> est un entier sans facteur carré<fn><p>Cela signifie que <m>d\neq 1</m> et que <m>1</m> est l'unique carré positif qui divise <m>d</m>; autrement dit, les nombres premiers qui divisent <m>d</m> ne le divise qu'une fois.</p></fn>, ce que l'on fera ici.
   </p>
     
   <p>
@@ -446,7 +446,7 @@ Le polynôme caractéristique de la matrice
 
   <proposition>
     <statement>
-      <p>Soit <m>z</m> un nombre algébrique de degré <m>2</m>. Alors il existe un unique entier relatif <m>d</m> sans facteur carré et deux uniques nombres rationels <m>a</m> et <m>b</m> tels que</p>
+      <p>Soit <m>z</m> un nombre algébrique de degré <m>2</m>. Alors il existe un unique entier relatif <m>d</m> sans facteur carré et deux uniques nombres rationnels <m>a</m> et <m>b</m> tels que</p>
 
       <me>z=a+b\sqrt{d}.</me>
     </statement>
@@ -457,7 +457,7 @@ Le polynôme caractéristique de la matrice
 
     <men xml:id="eq-forme-factorisee">\left(z+\frac{\alpha}{2}\right)^2=-\beta+\frac{\alpha^2}{4}</men>
 
-    <p>Notons <m>D</m> pour ``discriminant'' le terme de droite. C'est un rationel non nul car <m>z\notin \mathbb{Q}</m> (sinon <m>z</m> serait de degré <m>1</m>). Écrivons <m>D</m> en produit de nombres premiers <m>D=\pm \prod_{i}{p_i^{n_i}}</m>, les <m>n_i</m> pouvant être négatifs, et posons</p>
+    <p>Notons <m>D</m> pour ``discriminant'' le terme de droite. C'est un rationnel non nul car <m>z\notin \mathbb{Q}</m> (sinon <m>z</m> serait de degré <m>1</m>). Écrivons <m>D</m> en produit de nombres premiers <m>D=\pm \prod_{i}{p_i^{n_i}}</m>, les <m>n_i</m> pouvant être négatifs, et posons</p>
 
     <me>d=\pm \prod_{i}{p_i^{m_i}} \quad \text{où}\quad \begin{cases} m_i=1 \text{ si } n_i \text{ est impaire}, \\ m_i=0 \text{ si } n_i \text{ est paire}.\end{cases}</me>
 
@@ -476,11 +476,11 @@ Le polynôme caractéristique de la matrice
     <md> <mrow>\amp \sqrt{d}=u+v\sqrt{d'} </mrow> <mrow> \amp d=(u^2+v^2d')+2uv\sqrt{d'}. </mrow> </md>
 
     <p>
-      Comme <m>\sqrt{d'}</m> est irrationel, cela impose <m>uv=0</m> puis, comme <m>v\neq 0</m> car <m>\sqrt{d}</m> est également irrationel, <m>u=0</m>. Ainsi <m>d=v^2d'</m> ce qui n'est possible que si <m>v^2=1</m>, et donc <m>d'=d</m>.
+      Comme <m>\sqrt{d'}</m> est irrationnel, cela impose <m>uv=0</m> puis, comme <m>v\neq 0</m> car <m>\sqrt{d}</m> est également irrationnel, <m>u=0</m>. Ainsi <m>d=v^2d'</m> ce qui n'est possible que si <m>v^2=1</m>, et donc <m>d'=d</m>.
     </p>
 
     <p>
-      Montrons enfin l'unicité de <m>a</m> et <m>b</m>. Comme <m>d</m> est sans facteur carré, <m>\sqrt{d}</m> est irrationel et les éléments <m>1,\sqrt{d}\in \mathbb{C}</m> sont linéairement indépendants sur <m>\mathbb{Q}</m>. Cela démontre l'unicité de <m>a</m> et <m>b</m>.
+      Montrons enfin l'unicité de <m>a</m> et <m>b</m>. Comme <m>d</m> est sans facteur carré, <m>\sqrt{d}</m> est irrationnel et les éléments <m>1,\sqrt{d}\in \mathbb{C}</m> sont linéairement indépendants sur <m>\mathbb{Q}</m>. Cela démontre l'unicité de <m>a</m> et <m>b</m>.
     </p>
   </proof>
 
@@ -497,7 +497,7 @@ Le polynôme caractéristique de la matrice
       <mrow>z^2-2az =-a^2+b^2d,</mrow>
       <mrow>z^2-2az+(a^2-b^2d) =0,</mrow>
     </md>
-    et, comme <m>z</m> est irrationel, aucun polynôme de degré <m>1</m> ne l'annule. On va alors utiliser le critère de la <xref ref="prop-polynome-minimal"/> pour déterminer quand est-ce que <m>z</m> est un entier algébrique.
+    et, comme <m>z</m> est irrationnel, aucun polynôme de degré <m>1</m> ne l'annule. On va alors utiliser le critère de la <xref ref="prop-polynome-minimal"/> pour déterminer quand est-ce que <m>z</m> est un entier algébrique.
   </p>
 
   <proposition xml:id="prop-integralite-quadratique">
@@ -516,7 +516,7 @@ Le polynôme caractéristique de la matrice
 
   <proof>
   <p>Soit <m>z=a+b\sqrt{d}</m> avec <m>a,b\in \mathbb{Q}</m>. Si <m>b=0</m>, les deux conditions reviennent à <m>a\in \mathbb{Z}</m> et la proposition découle du <xref ref="cor-Z-comme-QcapbarZ"/>. </p>
-  <p>On suppose donc <m>b\neq 0</m> auquel cas <m>z</m> est irrationel. Le polynôme minimal de <m>z=a+b\sqrt{d}</m> est alors <m>X^2-2aX+a^2-db^2</m>. On utilise ensuite le critère de la <xref ref="prop-polynome-minimal"/>:</p>
+  <p>On suppose donc <m>b\neq 0</m> auquel cas <m>z</m> est irrationnel. Le polynôme minimal de <m>z=a+b\sqrt{d}</m> est alors <m>X^2-2aX+a^2-db^2</m>. On utilise ensuite le critère de la <xref ref="prop-polynome-minimal"/>:</p>
 
   <men xml:id="eq-equivalence-integralite">
     z\in \overline{\mathbb{Z}} \quad \Longleftrightarrow \quad \begin{cases} 2a\in \mathbb{Z}, \\ a^2-db^2 \in \mathbb{Z}. \end{cases}
@@ -537,7 +537,7 @@ Le polynôme caractéristique de la matrice
     <fact xml:id="fact-rationnel-entier">
       <statement>
         <p>
-          Si <m>x</m> est un nombre rationel tel que <m>dx^2\in \mathbb{Z}</m>, alors <m>x\in \mathbb{Z}</m>.
+          Si <m>x</m> est un nombre rationnel tel que <m>dx^2\in \mathbb{Z}</m>, alors <m>x\in \mathbb{Z}</m>.
         </p>
       </statement>
     </fact>

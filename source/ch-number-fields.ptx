@@ -50,7 +50,7 @@
      Notons <m>d=[K:\mathbb{Q}]</m>. Si <m>z\in K</m>, alors la famille <m>(1,z,z^2,\ldots,z^{d})</m> qui possède <m>d+1</m> éléments est linéairement dépendante sur <m>\mathbb{Q}</m>. Il existe donc une relation non triviale de la forme
     </p> 
      <me>
-        a_0+a_1 z+a_2 z^2+\ldots +a_d z^{d}=0 \quad (a_i\in \mathbb{Q}, \text{ nous tous nuls}).
+        a_0+a_1 z+a_2 z^2+\ldots +a_d z^{d}=0 \quad (a_i\in \mathbb{Q}, \text{ non tous nuls}).
      </me>
       <p>
         Le polynôme <m>P(X)=a_0+a_1 X+a_2 X^2+\ldots +a_d X^{d}</m> est non nul et la relation ci-dessus s'écrit <m>P(z)=0</m>. Ainsi, <m>z</m> est algébrique de degré au plus <m>d</m>.
@@ -85,7 +85,7 @@
   <proof>
     <title>Démonstration "à la main"</title>
     <p>
-     Montrons que tout élément de <m>\mathbb{Q}[z]</m> non nul est inversible. Soit <m>x\in \mathbb{Q}(z), x\neq 0</m>. Par définition, il existe un polynôme <m>Q(X)\in \mathbb{Q}[X]</m> tel que <m>x=Q(z)</m>. Comme <m>x</m> est non nul, il n'est pas divisible par le polynôme minimal <m>\Pi_z(X)</m>de <m>z</m> et donc est premier avec ce dernier. Il existe donc une identité de Bézout dans <m>\mathbb{Q}[X]</m>:
+     Montrons que tout élément de <m>\mathbb{Q}[z]</m> non nul est inversible. Soit <m>x\in \mathbb{Q}(z), x\neq 0</m>. Par définition, il existe un polynôme <m>Q(X)\in \mathbb{Q}[X]</m> tel que <m>x=Q(z)</m>. Comme <m>x=Q(z)</m> est non nul, <m>Q(X)</m> n'est pas divisible par le polynôme minimal <m>\Pi_z(X)</m>de <m>z</m> et donc est premier avec ce dernier. Il existe donc une identité de Bézout dans <m>\mathbb{Q}[X]</m>:
     <me>
       A(X)\Pi_z(X)+B(X)Q(X)=1 \quad \text{pour certains } A(X),B(X)\in \mathbb{Q}[X].
     </me>
@@ -95,7 +95,7 @@
     <p>
       Montrons que <m>(1,z,\ldots,z^{d-1})</m> est une base de <m>\mathbb{Q}(z)</m> comme <m>\mathbb{Q}</m>-espace vectoriel. La famille est libre car, si il existe une relation non triviale de la forme
       <md>
-        a_0 + a_1 z + \cdots + a_{d-1} z^{d-1} = 0 \quad \text{avec } a_i\in\mathbb{Q} \text{ nous tous nuls},
+        a_0 + a_1 z + \cdots + a_{d-1} z^{d-1} = 0 \quad \text{avec } a_i\in\mathbb{Q} \text{ non tous nuls},
       </md>
       alors le polynôme <m>P(X)=a_0 + a_1 X + \cdots + a_{d-1} X^{d-1}</m> est non nul de degré strictement inférieur à <m>d</m> et annule <m>z</m>. En particulier, <m>\Pi_z(X)|P(X)</m>, avec <m>\Pi_z(X)</m> le polynôme minimal de <m>z</m>. Mais <m>d</m> est, par définition, le degré de <m>\Pi_z(X)</m> d'où la contradiction.
     </p>
@@ -237,7 +237,7 @@
         <mrow> \{\Psi\in\Sigma(K)~|~\Psi|_L=\varphi\} \amp \to \{\Psi\in\Sigma(L(\alpha))~|~\Psi|_L=\varphi\},</mrow>
         <mrow>   \Psi \amp \mapsto \Psi|_{L(\alpha)} </mrow>
       </md>
-      L'image inverse d'un élément <m>\sigma</m> par cette application correspond à l'ensemble<m>\{\Psi\in\Sigma(K)~|~\Psi|_{L(\alpha)}=\sigma\}</m>. Par hypothèse de récurrence, il est de cardinal <m>[K:L(\alpha)]</m>. D'après la multiplicativité des degrés d'extensions (voir le <xref ref="lem-multiplicativite-degres-extensions"/>), il reste à montrer que<fn> En effet, si <m>f:A\to B</m> est une application, alors <me>|A|=\bigsqcup_{b\in B}|f^{-1}(\{b\})|</me>. Dans notre cas, le cardinal <m>|f^{-1}(b)|</m> est constant en <m>b</m> et donc <m>|A|=|B|\cdot |f^{-1}(b)|</m> pour n'importe quel <m>b\in B</m>.</fn> le cardinal de l'ensemble d'arrivée est <m>[L(\alpha):L]</m>.
+      L'image inverse d'un élément <m>\sigma</m> par cette application correspond à l'ensemble<m>\{\Psi\in\Sigma(K)~|~\Psi|_{L(\alpha)}=\sigma\}</m>. Par hypothèse de récurrence, il est de cardinal <m>[K:L(\alpha)]</m>. D'après la multiplicativité des degrés d'extensions (voir le <xref ref="lem-multiplicativite-degres-extensions"/>), il reste à montrer que<fn> En effet, si <m>f:A\to B</m> est une application, alors <me>|A|=\sum_{b\in B}|f^{-1}(\{b\})|</me>. Dans notre cas, le cardinal <m>|f^{-1}(b)|</m> est constant en <m>b</m> et donc <m>|A|=|B|\cdot |f^{-1}(b)|</m> pour n'importe quel <m>b\in B</m>.</fn> le cardinal de l'ensemble d'arrivée est <m>[L(\alpha):L]</m>.
     </p>
 
     <p>
@@ -325,17 +325,17 @@ L'élément <m>\alpha</m> de <m>K</m> tel que <m>K=\mathbb{Q}(\alpha)</m> est ap
       <p>
         Il est clair que <m>\mathbb{Q}(\sqrt{a}+\sqrt{b})\subset \mathbb{Q}(\sqrt{a},\sqrt{b})</m>. Pour l'inclusion réciproque, il suffit de montrer que <m>\sqrt{a}\in \mathbb{Q}(\sqrt{a}+\sqrt{b})</m> (quitte à inverser les rôles de <m>a</m> et <m>b</m>). On a
       <me>
-        (\sqrt{a}+\sqrt{b})^2=a+b+2\sqrt{ab}
+        (\sqrt{a}+\sqrt{b})(\sqrt{a}-\sqrt{b})=a-b
       </me>
-      et donc <m>\sqrt{ab}\in \mathbb{Q}(\sqrt{a}+\sqrt{b})</m>. De l'égalité
+      et <m>\sqrt{a}+\sqrt{b}\neq 0</m> puisque <m>a\neq b</m>. Ainsi
       <me>
-        (\sqrt{ab}-a)(\sqrt{a}+\sqrt{b})=(b-a)\sqrt{a} 
+        \sqrt{a}=\frac{1}{2}\left(\sqrt{a}+\sqrt{b}+\frac{a-b}{\sqrt{a}+\sqrt{b}}\right) 
       </me>
       on déduit que <m>\sqrt{a}\in \mathbb{Q}(\sqrt{a}+\sqrt{b})</m>, ce qui conclut.
     </p>
 
     <p>
-      Si <m>a,b</m> sont deux entiers qui ne sont pas des carrés et qui n'ont pas de facteur carré commun différents de <m>1</m>, alors les corps <m>\mathbb{Q}(\sqrt{a}),\mathbb{Q}(\sqrt{b})</m> sont de degré <m>2</m> et distincts. Donc <m>[\mathbb{Q}(\sqrt{a},\sqrt{b}):\mathbb{Q}]=4</m>. Par le premier point, on en déduit que <m>[\mathbb{Q}(\sqrt{a}+\sqrt{b}):\mathbb{Q}]=4</m> et donc que le polynôme minimal de <m>\sqrt{a}+\sqrt{b}</m> est de degré <m>4</m>. Or, le polynôme <m>X^4-2(a+b)X^2+(a-b)^2</m> annule <m>\sqrt{a}+\sqrt{b}</m>, il est donc le polynôme minimal de <m>\sqrt{a}+\sqrt{b}</m> et en particulier irréductible dans <m>\mathbb{Q}[X]</m>. Comme ses coefficients sont entiers et qu'il est primitif, il est aussi irréductible dans <m>\mathbb{Z}[X]</m>.
+      Si <m>a,b\neq 1</m> sont deux entiers sans facteur carré distincts, alors les corps <m>\mathbb{Q}(\sqrt{a}),\mathbb{Q}(\sqrt{b})</m> sont de degré <m>2</m> et distincts. Donc <m>[\mathbb{Q}(\sqrt{a},\sqrt{b}):\mathbb{Q}]=4</m>. Par le premier point, on en déduit que <m>[\mathbb{Q}(\sqrt{a}+\sqrt{b}):\mathbb{Q}]=4</m> et donc que le polynôme minimal de <m>\sqrt{a}+\sqrt{b}</m> est de degré <m>4</m>. Or, le polynôme <m>X^4-2(a+b)X^2+(a-b)^2</m> annule <m>\sqrt{a}+\sqrt{b}</m>, il est donc le polynôme minimal de <m>\sqrt{a}+\sqrt{b}</m> et en particulier irréductible dans <m>\mathbb{Q}[X]</m>. Comme ses coefficients sont entiers et qu'il est primitif, il est aussi irréductible dans <m>\mathbb{Z}[X]</m>.
     </p>
     </solution>
 </exercise>
@@ -498,7 +498,7 @@ L'élément <m>\alpha</m> de <m>K</m> tel que <m>K=\mathbb{Q}(\alpha)</m> est ap
   <example xml:id="exemples-discriminants-polynomes">
     <title>Exemples de discriminants de polynômes</title>
     <p>
-       Le discriminant d'un polynôme <m>P(X)</m> est lui-même un polynôme symétrique en les coefficients du polynôme <m>P(X)</m>. Si la formule explicite reste raisonnable pour les polynômes de degré inférieur ou égal à <m>3</m>, elle devient rapidement compliquée lorsque le degré augmente. Voici quelques exemples:
+       Le discriminant d'un polynôme <m>P(X)</m> est lui-même un polynôme en les coefficients du polynôme <m>P(X)</m>. Si la formule explicite reste raisonnable pour les polynômes de degré inférieur ou égal à <m>3</m>, elle devient rapidement compliquée lorsque le degré augmente. Voici quelques exemples:
     </p>
     <ul>
       <li>
@@ -518,9 +518,9 @@ L'élément <m>\alpha</m> de <m>K</m> tel que <m>K=\mathbb{Q}(\alpha)</m> est ap
       </li>
       <li>
         <p>
-          Si <m>P(X)=X^n+aX+b</m>, alors
+          Si <m>P(X)=X^n+aX+b</m>, avec <m>n\geq 2</m>, alors
           <me>
-            \mathrm{disc}(P)=(-1)^{\frac{n(n-1)}{2}}\left(n^n b^{n-1}+(-1)^n(n-1)^{n-1}a^n\right).
+            \mathrm{disc}(P)=(-1)^{\frac{n(n-1)}{2}}\left(n^n b^{n-1}+(-1)^{n-1}(n-1)^{n-1}a^n\right).
           </me>
         </p>
       </li>
@@ -540,7 +540,7 @@ L'élément <m>\alpha</m> de <m>K</m> tel que <m>K=\mathbb{Q}(\alpha)</m> est ap
 
   <remark xml:id="rem-trace-non-degeneree">
     <p>
-      C'est une forme bilinéaire non dégénérée. En effet, pour tout <m>\alpha\in K</m> il existe <m>\beta\in K</m> tel que <m>\mathrm{Tr}_{K}(\alpha\beta)=1</m> (comme <m>\mathrm{Tr}_{K}(1)=[K:\mathbb{Q}]</m>, il suffit de prendre <m>\beta=[K:\mathbb{Q}]^{-1}\alpha^{-1}</m>).
+      C'est une forme bilinéaire non dégénérée. En effet, pour tout <m>\alpha\in K\setminus\{0\}</m> il existe <m>\beta\in K</m> tel que <m>\mathrm{Tr}_{K}(\alpha\beta)=1</m> (comme <m>\mathrm{Tr}_{K}(1)=[K:\mathbb{Q}]</m>, il suffit de prendre <m>\beta=[K:\mathbb{Q}]^{-1}\alpha^{-1}</m>).
     </p>
   </remark>
 
@@ -559,14 +559,14 @@ L'élément <m>\alpha</m> de <m>K</m> tel que <m>K=\mathbb{Q}(\alpha)</m> est ap
   <p>
     Sa relation à la forme bilinéaire <m>\mathrm{Tr}_K</m> est la suivante: si <m>x_1,\ldots,x_n\in \mathbb{Q}</m> et si <m>x\in K</m> désigne l'élément <m>x=x_1e_1+\cdots +x_ne_n</m>, alors on a
     <men xml:id="eq-discriminant-system">
-      \mathrm{Tr}_{K}(e_ie_j)\begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix}=\begin{pmatrix} \mathrm{Tr}_{K}(xe_1) \\ \vdots \\ \mathrm{Tr}_{K}(xe_n) \end{pmatrix}.
+      (\mathrm{Tr}_{K}(e_ie_j))_{1\leq i,j\leq n}\begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix}=\begin{pmatrix} \mathrm{Tr}_{K}(xe_1) \\ \vdots \\ \mathrm{Tr}_{K}(xe_n) \end{pmatrix}.
     </men>
   </p>
 
   <proposition xml:id="prop-discriminants">
     <statement>
       <p>
-        Soit <m>(e_1,\ldots,e_n)</m> une famille d'éléments de <m>K</m>. 
+        Soit <m>n=[K:\mathbb{Q}]</m> et <m>(e_1,\ldots,e_n)</m> une famille d'éléments de <m>K</m>. 
       </p>
       <ol marker="(i)">
         <li xml:id="item-discriminant-libre">
@@ -576,7 +576,7 @@ L'élément <m>\alpha</m> de <m>K</m> tel que <m>K=\mathbb{Q}(\alpha)</m> est ap
         </li>
         <li xml:id="item-discriminant-changement-base">
           <p>
-            Soit <m>P</m> une matrice de taille <m>n</m> à coefficients rationnels et soit <m>(f_1,\ldots,f_n)</m> la famille <m>P\cdot (e_1,\ldots,e_n)</m>. Alors 
+            Soit <m>P</m> une matrice de taille <m>n</m> à coefficients rationnels et soit <m>(f_1,\ldots,f_n)</m> la famille définie par <m>f_j=\sum_i P_{ij}e_i</m>. Alors 
             <md>
               \mathrm{disc}_K(f_1,\ldots,f_n)=\mathrm{det}(P)^2\mathrm{disc}_K(e_1,\ldots,e_n)
             </md>
@@ -591,7 +591,7 @@ L'élément <m>\alpha</m> de <m>K</m> tel que <m>K=\mathbb{Q}(\alpha)</m> est ap
       Vérifions l'<xref ref="item-discriminant-libre"/>. Si la famille <m>(e_1,\ldots,e_n)</m> est liée sur <m>\mathbb{Q}</m>, alors il existe des <m>x_i\in \mathbb{Q}</m> non tous nuls tels que <m>x:=\sum_i{x_ie_i}=0</m>. La relation <xref ref="eq-discriminant-system"/> appliquée à <m>x</m> montre que la matrice <m>T:=(\mathrm{Tr}(e_ie_j))_{i,j}</m> a un noyau non trivial et que donc son déterminant, <m>\mathrm{disc}_K(e_1,\ldots,e_n)</m>, est nul. 
     </p>
     <p>
-      Réciproquement, si <m>\mathrm{disc}_K(e_1,\ldots,e_n)=0</m>, alors il existe un vecteur non nul <m>{}^{\mathsf{t}}(x_1,\ldots,x_n)</m> dans le noyau de <m>T</m>. Soit <m>x:=\sum_i{x_ie_i}</m>. La relation <xref ref="eq-discriminant-system"/> assure que <m>\mathrm{Tr}_K(xe_i)=0</m> pour tout <m>i\in \{1,\ldots,n\}</m>. Par la non dégénérescence de la forme bilinéaire <m>\mathrm{Tr}_K</m> (<xref ref="rem-trace-non-degeneree"/>), l'application <m>y\mapsto \mathrm{Tr}_K(xy)</m> est non nulle et donc la famille <m>(e_1,\ldots,e_n)</m> n'est pas une base. 
+      Réciproquement, si <m>\mathrm{disc}_K(e_1,\ldots,e_n)=0</m>, alors il existe un vecteur non nul <m>{}^{\mathsf{t}}(x_1,\ldots,x_n)</m> dans le noyau de <m>T</m>. Soit <m>x:=\sum_i{x_ie_i}</m>. La relation <xref ref="eq-discriminant-system"/> assure que <m>\mathrm{Tr}_K(xe_i)=0</m> pour tout <m>i\in \{1,\ldots,n\}</m>. Si <m>x=0</m>, la famille est liée et n'est donc pas une base. Si <m>x\neq 0</m>, la non dégénérescence de la forme bilinéaire <m>\mathrm{Tr}_K</m> (<xref ref="rem-trace-non-degeneree"/>) assure que l'application <m>y\mapsto \mathrm{Tr}_K(xy)</m> est non nulle et donc la famille <m>(e_1,\ldots,e_n)</m> n'est pas une base. 
     </p>
 
     <p>

@@ -31,16 +31,17 @@
   </bibinfo>
 
   <titlepage>
-    <titlepage-items>
-      <image source="assets/cover.jpg"/>
-    </titlepage-items>
+    <titlepage-items/>
   </titlepage>
 
 
 
   <preface xml:id="front-preface">
+    <image source="cover.jpg" width="70%">
+      <shortdescription>Illustration du cours de théorie algébrique des nombres.</shortdescription>
+    </image>
     <p>
-    Ces notes sont destinées aux étudiant·e·s du module <em>UM4MA234</em> de Sorbonne Université. Elles complètent le cours magistral (délivré par Quentin Gazda) et les TD (délivrés par Salim Alloun), et peuvent servir de support à la préparation des examens.
+    Ces notes sont destinées aux étudiant·e·s du module <em>UM4MA234</em> de Sorbonne Université pour l'année universitaire <em>2026–2027</em>. Elles complètent le cours magistral (délivré par Quentin Gazda) et les TD (délivrés par Javier Fresán), et peuvent servir de support à la préparation des examens.
     </p>
 
     <p>
@@ -48,7 +49,7 @@
     </p>
 
     <p>
-      Le cours est composé de 12 séances de 2 heures. Il est dispensé chaque mardi de 10h45 à 12h45 en salle 56.66.109 à partir de la semaine du 12 janvier 2026. 
+      Le cours <em>UM4MA234</em> est dispensé le mardi de 16 h à 18 h, de janvier à avril 2027. La salle et la date de la première séance seront précisées ultérieurement. Les TD sont assurés par Javier Fresán ; leurs horaires et leur salle seront communiqués séparément. 
     </p>
   </preface>
 
