@@ -21,7 +21,7 @@ on:
 jobs:
     build:
         runs-on: ubuntu-latest
-        container: oscarlevin/pretext-full
+        container: oscarlevin/pretext-full@sha256:c93aca66c779e711a2581a17dc51a904caffb812e098f2bbbfc1b6085cf30f89
 
         steps:
             - name: Checkout source
@@ -40,6 +40,13 @@ jobs:
 
             - name: check source and mathematical tables
               run: python scripts/check_course.py
+
+            - name: install PDF dependency
+              # This container uses TeX Live 2025; keep its package repository compatible.
+              run: |
+                tlmgr option repository https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2025/tlnet-final
+                tlmgr update --self
+                tlmgr install footnotehyper
 
             - name: build course
               run: |
